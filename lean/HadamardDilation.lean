@@ -8,8 +8,9 @@
      Classification, Higher-Degree Constructions, and Refutation of Merris's
      Oppenheim Conjecture"
 
-  All proofs rely exclusively on Lean 4's core Init library (zero Mathlib,
-  zero sorry/admit/native_decide; standard axioms subset of {propext, Quot.sound}).
+  All proofs rely exclusively on Lean 4's core Init library (complete
+  proofs without placeholders or kernel trust extensions; standard axioms
+  subset of {propext, Quot.sound}).
 -/
 
 namespace HadamardDilation
