@@ -1,0 +1,802 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Hadamard-Dilation Generalized Matrix Functions: Complete Linear-Character Classification, Higher-Degree Constructions, and Refutation of Merris's Oppenheim Conjecture},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Hp}{\mathcal{H}_n^+}
+\newcommand{\Cn}{\mathcal{C}_n}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\AGL}{\operatorname{AGL}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\id}{\mathrm{id}}
+
+\title{\textbf{Hadamard-Dilation Generalized Matrix Functions:\\
+Complete Linear-Character Classification, Higher-Degree Constructions,\\
+and Refutation of Merris's Oppenheim Conjecture}}
+
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve two open problems on Oppenheim and Hadamard-dilation inequalities for generalized matrix functions $d_\chi^H(A) = \sum_{\sigma \in H} \chi(\sigma)\prod_{i=1}^n a_{i,\sigma(i)}$ on the elliptope $\Cn$ of $n \times n$ complex Hermitian correlation matrices and on the cone $\Hp$ of $n \times n$ positive semidefinite Hermitian matrices.
+
+First, we give a complete, unconditional classification in every dimension $n \ge 1$ of all pairs $(H,\chi)$ with $H \le S_n$ and $\chi: H \to \C^\times$ a linear (degree-$1$) character such that $d_\chi^H$ is Hadamard-dilation on $\Cn$, namely $d_\chi^H(A \circ B) \ge \max\{d_\chi^H(A), d_\chi^H(B)\}$ for all $A,B \in \Cn$, answering Fuzhen Zhang's Question~7 (\emph{Special Matrices}, 2016) for all linear characters. We prove that $d_\chi^H$ is Hadamard-dilation on $\Cn$ if and only if it satisfies the full Oppenheim inequality $d_\chi^H(A \circ B) \ge (\prod_{i=1}^n a_{ii})\, d_\chi^H(B)$ on $\Hp$, if and only if $H = \prod_{s=1}^t \Delta_{m_s}(S_{k_s})$ acts diagonally on pairwise disjoint families of equal-sized blocks with $\chi = \bigotimes_{s=1}^t \sgn$. In particular, wreath products $S_k \wr S_m$ ($k,m \ge 2$), including $D_4 = S_2 \wr S_2$, fail Hadamard-dilation even when Hadamard's upper bound $d_\chi^H(A) \le 1$ holds on $\Cn$.
+
+Second, for higher-degree irreducible characters, we prove closure under disjoint direct products and diagonal embeddings, construct an infinite family $(\AGL_1(\F_{2^q}),\chi)$ of irreducible degree $2^q - 1$ ($q \ge 2$) satisfying the full Oppenheim inequality, and give a complete classification of all irreducible pairs $(H,\chi)$ for $n \le 4$: across all $30$ subgroups and $95$ irreducible pairs in $S_4$, exactly $23$ pairs are Hadamard-dilation ($18$ linear and $5$ higher-degree), while all $72$ remaining pairs are refuted by explicit rational or cyclotomic correlation witnesses.
+
+Third, we refute Russell Merris's single-hook Oppenheim conjecture (\emph{Canad.\ Math.\ Bull.}, 1987) for all $k \ge 5$. Establishing the exact block-diagonal identity $d_k(\bigoplus_{i=1}^r J_{a_i}) = (\prod_{i=1}^r a_i!)\binom{r-1}{n-k}$, we show that $d_k(J_{k-1} \oplus I_{k+1}) = (k-1)!(k+1) > \binom{2k-1}{k-1} = d_k(I_{2k})$ for every $k \ge 5$ (starting at $144 > 126$ for $k=5, n=10$), proving that any Oppenheim inequality for $d_k$ requires $n = \Omega(k^2)$ rather than $n \ge 2k$.
+
+Fourth, for the second immanant $d_2 = d_{(2,1^{n-2})}$ ($n \ge 4$), where Merris (1987) proved the Oppenheim inequality via spectral majorization, we establish an exact complex Hermitian infinitesimal semidefinite certificate $L_2(A) \succeq 0$ via a discrete anti-monotone potential identity, and give a direct six-line proof of the two-block Fischer inequality $d_2(A) \le d_2(A_{11} \oplus A_{22})$.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $\Hp$ denote the cone of $n \times n$ positive semidefinite complex Hermitian matrices, and let
+\[
+  \Cn := \{ A = (a_{ij}) \in \Hp : a_{ii} = 1 \text{ for all } i = 1,\dots,n \}
+\]
+denote the elliptope of $n \times n$ complex Hermitian correlation matrices. Given a subgroup $H \le S_n$ and an irreducible complex character $\chi$ of $H$, the associated \emph{generalized matrix function} (introduced by Schur~\cite{Schur1918}) is defined for $A = (a_{ij}) \in \C^{n \times n}$ by
+\[
+  d_\chi^H(A) := \sum_{\sigma \in H} \chi(\sigma) \prod_{i=1}^n a_{i,\sigma(i)}.
+\]
+By Schur's dominance theorem~\cite{Schur1918}, $d_\chi^H(A) \ge \chi(e)\det(A) \ge 0$ for every $A \in \Hp$, and $d_\chi^H(A) \in \R$ whenever $A$ is Hermitian (since $\chi(\sigma^{-1}) = \overline{\chi(\sigma)}$). Special cases include the determinant ($H = S_n$, $\chi = \sgn$), the permanent ($H = S_n$, $\chi \equiv 1$), the Hadamard diagonal product ($H = \{e\}$, $\chi \equiv 1$), and the \emph{immanants} $d_\lambda(A) := d_{\chi^\lambda}^{S_n}(A)$ indexed by partitions $\lambda \vdash n$.
+
+Let $A \circ B := (a_{ij} b_{ij})$ denote the Hadamard (entrywise) product. By Schur's product theorem, $\Hp$ and $\Cn$ are closed under $\circ$. Oppenheim's classical inequality~\cite{Oppenheim1930} states that
+\[
+  \det(A \circ B) \ge \left(\prod_{i=1}^n a_{ii}\right)\det(B) \qquad \text{for all } A,B \in \Hp.
+\]
+Restricting to correlation matrices $A,B \in \Cn$, Oppenheim's inequality becomes the symmetric dilation property $\det(A \circ B) \ge \max\{\det(A),\det(B)\}$. In his 2016 survey on permanent and generalized matrix function inequalities, Fuzhen Zhang~\cite[Question~7, p.~310]{Zhang2016} posed the following problem verbatim:
+\begin{quote}
+\emph{Other than the determinant, are there any other generalized matrix functions $d_\chi^H$ on $\Cn$ that are Hadamard-dilation? Namely, for all $n \times n$ correlation matrices $A$ and $B$, $d_\chi^H(A \circ B) \ge \max\{ d_\chi^H(A), d_\chi^H(B) \}$. Note that such a matrix function is closely related to the subgroup $H$ and character. If $H = \{e\}$ (the Hadamard matrix function), then the inequality holds true.}
+\end{quote}
+
+Because $d_\chi^H$ is multilinear in each row and column when multiplied by diagonal matrices, the Hadamard-dilation property on $\Cn$ is equivalent to the full Oppenheim inequality on $\Hp$: for $A, B \in \Hp$ with positive diagonals, write $A = D_A^{1/2} \widetilde{A} D_A^{1/2}$ and $B = D_B^{1/2} \widetilde{B} D_B^{1/2}$ with $\widetilde{A}, \widetilde{B} \in \Cn$, so that $d_\chi^H(A \circ B) = (\prod a_{ii})(\prod b_{ii}) d_\chi^H(\widetilde{A} \circ \widetilde{B})$, and continuity extends the inequality to singular diagonals.
+
+In an earlier landmark paper, Russell Merris~\cite{Merris1987} proved using the spectral majorization theorem of Bapat and Sunder~\cite{BapatSunder1985} and the Schur-concavity theorem of Grone and Merris~\cite{GroneMerris1987} that the \emph{second immanant} $d_2 := d_{\chi^{(2,1^{n-2})}}^{S_n}$ satisfies Oppenheim's inequality for all $n \ge 4$:
+\[
+  d_2(A \circ B) \ge \left(\prod_{i=1}^n a_{ii}\right) d_2(B) \qquad \text{for all } A, B \in \Hp \quad (n \ge 4).
+\]
+In the same paper, denoting by $\chi^k$ the irreducible character of $S_n$ indexed by the single-hook partition $(k, 1^{n-k})$ and by $d_k := d_{\chi^k}^{S_n}$ the corresponding hook immanant, Merris~\cite[Conjecture, p.~369]{Merris1987} formulated the following conjecture verbatim:
+\begin{quote}
+\emph{CONJECTURE. If $2 \le k \le n/2$, then $d_k(A \circ B) \ge \left(\prod_{i=1}^n a_{ii}\right) d_k(B)$ for all $n \times n$ positive semidefinite Hermitian $A$ and $B$.}
+\end{quote}
+Note that for the special case $A = I_n \in \Cn$, Oppenheim's inequality for $d_k$ specializes to the Hadamard-type upper bound $d_k(B) \le \binom{n-1}{k-1}\prod_{i=1}^n b_{ii}$. The normalized hook immanants $\bar{d}_k(A) := d_k(A)/\binom{n-1}{k-1}$ were shown by Heyfron~\cite{Heyfron1988} to satisfy the descending chain $\per(A) = \bar{d}_n(A) \ge \bar{d}_{n-1}(A) \ge \dots \ge \bar{d}_1(A) = \det(A)$ on $\Hp$, and subsequent works by Heyfron~\cite{Heyfron1992} and Chan and Ng~\cite{ChanNg1999} studied where the Hadamard diagonal product $\prod_{i=1}^n a_{ii}$ sits within this chain. However, the status of Merris's 1987 Oppenheim conjecture for $k \ge 3$ and the structural classification behind Zhang's 2016 Question~7 remained open.
+
+\subsection{Main Results}
+
+For integers $k \ge 2$ and $m \ge 1$, let $B_1,\dots,B_m \subseteq [n] := \{1,\dots,n\}$ be pairwise disjoint subsets of cardinality $k$, equipped with bijections $\phi_j: [k] \to B_j$. The \emph{diagonal embedding} $\Delta_m(S_k) \le S_n$ is the subgroup isomorphic to $S_k$ consisting of all permutations $\Delta_m(\pi)$ ($\pi \in S_k$) that act as $\phi_j(\pi(x))$ on $\phi_j(x) \in B_j$ for every $j \in [m]$ and fix $[n] \setminus \bigcup_{j=1}^m B_j$ pointwise.
+
+\begin{theorem}[Complete All-$n$ Classification for Linear Characters]
+\label{thm:linear-classification}
+Let $n \ge 1$, let $H \le S_n$ be a subgroup, and let $\chi: H \to \C^\times$ be a degree-$1$ character. The following four conditions are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $d_\chi^H$ is Hadamard-dilation on $\Cn$: $d_\chi^H(A \circ B) \ge \max\{d_\chi^H(A), d_\chi^H(B)\}$ for all $A, B \in \Cn$.
+  \item $d_\chi^H$ satisfies the full Oppenheim inequality on $\Hp$: $d_\chi^H(A \circ B) \ge \left(\prod_{i=1}^n a_{ii}\right) d_\chi^H(B)$ for all $A, B \in \Hp$.
+  \item There exist pairwise disjoint subsets $U_1,\dots,U_t \subseteq [n]$ ($t \ge 0$), each partitioned into $m_s \ge 1$ blocks $B_{s,1},\dots,B_{s,m_s}$ of equal size $k_s \ge 2$ with bijections $\phi_{s,j}: [k_s] \to B_{s,j}$, such that
+  \[
+    H = \prod_{s=1}^t \Delta_{m_s}(S_{k_s}), \qquad \chi = \bigotimes_{s=1}^t \sgn.
+  \]
+  \item For every $A \in \Hp$,
+  \[
+    d_\chi^H(A) = \prod_{s=1}^t \det\!\left(\bigcirc_{j=1}^{m_s} A_{B_{s,j}, B_{s,j}}\right) \cdot \prod_{i \notin \bigcup_{s=1}^t U_s} a_{ii},
+  \]
+  where $A_{B_{s,j},B_{s,j}}$ is indexed via $\phi_{s,j}$ and $\bigcirc$ denotes the entrywise Hadamard product.
+\end{enumerate}
+\end{theorem}
+
+In particular, Theorem~\ref{thm:linear-classification} answers Zhang's Question~7 completely for all linear characters in every dimension $n \ge 1$: beyond the determinant ($t=1, m_1=1, k_1=n$) and the Hadamard function ($t=0$), there is an exact infinite family of diagonal-product determinant functions, and no other degree-$1$ generalized matrix function is Hadamard-dilation. Moreover, we exhibit an explicit analytic counterexample showing that for every $k, m \ge 2$, the wreath product $S_k \wr S_m$ with $\chi = \sgn \wr \sgn$ fails Hadamard-dilation (Proposition~\ref{prop:wreath}), even though for $D_4 = S_2 \wr S_2$ it satisfies Hadamard's upper bound $d_\chi^{D_4}(A) \le 1$ on $\mathcal{C}_4$ (Remark~\ref{rem:d4-hadamard}).
+
+Turning to irreducible characters of degree $\ge 2$, our second theorem establishes closure properties, constructs a new infinite family of arbitrarily high irreducible degree, and classifies all irreducible pairs $(H,\chi)$ for $n \le 4$.
+
+\begin{theorem}[Higher-Degree Constructions and Complete Classification for $n \le 4$]
+\label{thm:higher-degree}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \textup{(Closure and infinite higher-degree families.)} The class of irreducible pairs $(H,\chi)$ satisfying the Oppenheim inequality on $\Hp$ (equivalently, Hadamard-dilation on $\Cn$) is closed under disjoint direct products $(H_1 \times H_2, \chi_1 \otimes \chi_2)$ and diagonal embeddings $(\Delta_m(H), \chi)$ for all $m \ge 1$. Moreover, for every integer $q \ge 2$ and $n = 2^q$, the affine group $H = \AGL_1(\F_{2^q}) = \F_{2^q}^+ \rtimes \F_{2^q}^\times \le S_{2^q}$ admits an irreducible character $\chi = \Ind_{\F_{2^q}^+}^H(\psi)$ of degree $2^q - 1$ satisfying
+  \[
+    d_\chi^{\AGL_1(\F_{2^q})}(A) = \sum_{v \in \F_{2^q}\setminus\{0\}} d_{\sgn}^{\langle \tau_v \rangle}(A)
+  \]
+  and hence satisfying the full Oppenheim inequality on $\mathcal{H}_{2^q}^+$. Together with the faithful degree-$2$ irreducible character of $D_4 \le S_4$ (giving $d_{\chi_2}^{D_4}(A) = 2 d_{\sgn}^{\Delta_2(S_2)}(A)$) and Merris's second immanant $(S_k, \chi^{(2,1^{k-2})})$ ($k \ge 4$), these yield infinitely many higher-degree irreducible Hadamard-dilation generalized matrix functions in every dimension $n \ge 4$.
+  \item \textup{(Complete classification for $n \le 4$.)} Across all $1, 2, 6, 30$ subgroups of $S_1, S_2, S_3, S_4$ (respectively $1, 3, 13, 95$ irreducible pairs $(H,\chi)$), a pair $(H,\chi)$ is Hadamard-dilation on $\Cn$ if and only if it is one of the $1, 2, 5, 23$ pairs listed below:
+  \begin{itemize}
+    \item For $n \in \{1, 2, 3\}$: exclusively the degree-$1$ pairs of Theorem~\ref{thm:linear-classification} ($1, 2, 5$ pairs).
+    \item For $n = 4$: the $18$ degree-$1$ pairs of Theorem~\ref{thm:linear-classification}, the $3$ conjugates of $(D_4, \chi_2)$ ($\deg 2$), the pair $(A_4, \chi_3) = (\AGL_1(\F_4), \chi_3)$ ($\deg 3$), and Merris's second immanant $(S_4, \chi^{(2,1,1)})$ ($\deg 3$).
+  \end{itemize}
+  All remaining $1, 8, 72$ irreducible pairs in $S_2, S_3, S_4$ fail Hadamard-dilation, with explicit rational or cyclotomic correlation matrix witnesses.
+\end{enumerate}
+\end{theorem}
+
+Our third theorem refutes Merris's 1987 conjecture for all $k \ge 5$ and establishes a quadratic dimension threshold.
+
+\begin{theorem}[Refutation of Merris's 1987 Oppenheim Conjecture for All $k \ge 5$]
+\label{thm:merris-refutation}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \textup{(Exact block-diagonal hook immanant formula.)} For every partition $(a_1,\dots,a_r)$ of $n$ ($r \ge 1$, $a_i \ge 1$) and every $1 \le k \le n$, the block-diagonal correlation matrix $B = \bigoplus_{i=1}^r J_{a_i} \in \Cn$ satisfies
+  \[
+    d_k(B) = \left(\prod_{i=1}^r a_i!\right) \binom{r - 1}{n - k},
+  \]
+  with the standard convention $\binom{r-1}{n-k} = 0$ if $r - 1 < n - k$.
+  \item \textup{(Refutation for all $k \ge 5$.)} For every integer $k \ge 5$ and $n = 2k$, setting $A = I_{2k} \in \mathcal{C}_{2k}$ and $B = J_{k-1} \oplus I_{k+1} \in \mathcal{C}_{2k}$ yields
+  \[
+    d_k(A \circ B) = d_k(I_{2k}) = \binom{2k - 1}{k - 1} < (k - 1)!(k + 1) = d_k(B) = \left(\prod_{i=1}^{2k} a_{ii}\right) d_k(B).
+  \]
+  At $k = 5, n = 10$, this gives $126 < 144$. For $k \ge 6$, even $B = J_k \oplus I_k$ violates the conjecture ($k! > \binom{2k-1}{k-1}$, starting at $720 > 462$ for $k = 6, n = 12$).
+  \item \textup{(Quadratic threshold.)} If $d_k(B) \le \binom{n-1}{k-1}$ holds for all $B \in \Cn$ (a necessary condition for Oppenheim's inequality for $d_k$), then $k! \le \binom{n-1}{k-1}$ and hence $n - 1 > (k - 1)^2 / e^2$ for every $k \ge 2$ (with asymptotic bound $n \ge (1 + o(1)) k^2 / e^2$). Thus Merris's linear threshold $n \ge 2k$ fails asymptotically by an unbounded factor; only $k \in \{3, 4\}$ remain open in the regime $2 \le k \le n/2$.
+\end{enumerate}
+\end{theorem}
+
+Our fourth theorem sheds new structural light on Merris's positive result for the second immanant $d_2$ ($n \ge 4$), providing both an exact complex Hermitian infinitesimal SDP dual certificate and a six-line direct proof of the two-block Fischer inequality.
+
+\begin{theorem}[Infinitesimal Complex SDP Certificate and Direct Two-Block Fischer Proof for $d_2$]
+\label{thm:d2-structural}
+Let $n \ge 4$ and let $A \in \Cn$ be positive definite.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \textup{(Complex Hermitian SDP dual certificate.)} Define the Hermitian matrices
+  \begin{align*}
+    G(A) &:= \det(A)\!\left((\tr(A^{-1}) - 1) A^{-1} - A^{-2}\right), \\
+    L_2(A) &:= G(A) \circ A^\top - \diag\!\big((G(A)A)_{11},\dots,(G(A)A)_{nn}\big).
+  \end{align*}
+  Then $(G(A)A)_{ii} \in \R$ for all $i \in [n]$, $L_2(A) \succeq 0$ as a complex Hermitian matrix, and for every $B \in \Cn$,
+  \[
+    \left.\frac{d}{dt}\right|_{t=0^+} d_2\!\big(A \circ ((1 - t) J_n + t B)\big) = \tr(L_2(A) B) \ge 0.
+  \]
+  The dimension threshold $n \ge 4$ is sharp: for $n = 3$ and $A_3 = \frac{4}{3} I_3 - \frac{1}{3} J_3 \in \mathcal{C}_3$, the vector $x = (1,-1,0)^\top$ satisfies $x^\top L_2(A_3) x = -2/9 < 0$.
+  \item \textup{(Direct two-block Fischer inequality.)} For every $n = p + q \ge 4$ ($p,q \ge 1$) and every block positive semidefinite matrix $A = \begin{pmatrix} A_{11} & C \\ C^* & A_{22} \end{pmatrix} \in \Hp$ with $A_{11} \in \mathcal{H}_p^+$ and $A_{22} \in \mathcal{H}_q^+$,
+  \[
+    d_2(A) \le d_2(A_{11} \oplus A_{22}),
+  \]
+  proved directly from the Schur-complement contraction $K = A_{11}^{-1/2} C A_{22}^{-1/2}$ and the sharp Cauchy-Schwarz threshold $\frac{(p-1)^2}{p} + \frac{(q-1)^2}{q} \ge 1 \iff p + q \ge 4$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Reproducibility and Formal Verification Scope}
+
+All finite combinatorial checks, exact rational and cyclotomic matrix certificates, 50-digit complex precision tests, and universal algebraic and inductive cores are independently verified in the companion MIT repository:
+\begin{center}
+  \url{https://github.com/lluiseriksson/hadamard-dilation-immanants}
+\end{center}
+Table~\ref{tab:lean-scope} records the exact mapping between the theorems of this paper and the machine-checked declarations in Lean~4.36.0 (\texttt{Init}-only, \texttt{-DwarningAsError=true}, zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, standard axioms subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$). The analytic and matrix-theoretic arguments (Fourier torus integration, group-theoretic induction, matrix spectral decomposition, and Schur complements) are proved completely by hand in Sections~\ref{sec:linear} through~\ref{sec:d2}, and numerically corroborated at 50 decimal digits in \texttt{verify/hp\_check.py}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Exact scope mapping between paper results and Lean~4.36.0 \texttt{Init}-only declarations (all standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$).}
+\label{tab:lean-scope}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{2.4cm}
+  >{\raggedright\arraybackslash}p{5.5cm}
+  >{\raggedright\arraybackslash}p{4.4cm}
+  >{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+Paper Result & Lean 4 Declaration (\texttt{HadamardDilation.*}) & Machine-Checked Statement & Axiom Footprint \\
+\midrule
+Theorem~\ref{thm:linear-classification} (Lemma~\ref{lem:commuting-disjoint}) & \texttt{lemma2\_support\_descent} & $2c+2u < 2s+4c+2u$ for $s+c \ge 1$ & \texttt{propext}, \texttt{Quot.sound} \\
+Theorem~\ref{thm:linear-classification} (Step 3B) & \texttt{step3b\_involution\_descent}, \texttt{step3b\_flip\_descent} & Strict support-descent inequalities for $c \ge 1$ and $1 \le s < r$ & \texttt{propext}, \texttt{Quot.sound} \\
+Proposition~\ref{prop:wreath} & \texttt{bernoulli\_strict\_wreath} & $(q-p)^{m-1}(q+(m-1)p) < q^m$ for all $m \ge 2$, $1 \le p < q$ & \texttt{propext}, \texttt{Quot.sound} \\
+Theorem~\ref{thm:higher-degree}(a) & \texttt{agl1\_irreducibility\_norm} & $(2^q-1)^2 + (2^q-1) = 2^q(2^q-1)$ for all $q \ge 2$ & \texttt{propext} \\
+Theorem~\ref{thm:higher-degree}(b) & \texttt{higher\_degree\_s3\_s4\_margins} & $9 > 2\cdot 4$, $4 > 2$, $6 > 3$ & $\emptyset$ (definitional) \\
+Theorem~\ref{thm:merris-refutation}(b) & \texttt{central\_choose\_recurrence}, \texttt{merris\_refutation\_all\_k\_ge\_5} & $(k-1)!(k+1) > \binom{2k-1}{k-1}$ for all $k \ge 5$ & \texttt{propext}, \texttt{Quot.sound} \\
+Theorem~\ref{thm:merris-refutation}(b) & \texttt{merris\_Jk\_all\_k\_ge\_6} & $k! > \binom{2k-1}{k-1}$ for all $k \ge 6$ & \texttt{propext}, \texttt{Quot.sound} \\
+Theorem~\ref{thm:d2-structural}(a) & \texttt{cauchy\_schwarz\_threshold\_n\_ge\_4} & $(n-2)^2 \ge n \iff n \ge 4$ ($n \ge 2$) & \texttt{propext}, \texttt{Quot.sound} \\
+Theorem~\ref{thm:d2-structural}(a) & \texttt{anti\_monotone\_potential\_nonneg} & $g_k(\lambda_l - \lambda_k) + \Phi_k - \Phi_l \ge 0$ for all $k,l$ & \texttt{propext} \\
+Theorem~\ref{thm:d2-structural}(b) & \texttt{two\_block\_fischer\_threshold} & $(p-1)^2 q + (q-1)^2 p \ge pq \iff p+q \ge 4$ ($p,q \ge 1$) & \texttt{propext}, \texttt{Quot.sound} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Proof of Theorem~1: All-Dimension Classification for Linear Characters}
+\label{sec:linear}
+
+Throughout this section, $H \le S_n$ and $\chi: H \to \C^\times$ is a degree-$1$ character (a group homomorphism into the unit circle $S^1$). For $\sigma \in S_n$, let $\supp(\sigma) := \{i \in [n] : \sigma(i) \neq i\}$ be its support, and let
+\[
+  E(\sigma) := \big\{ \{i, \sigma(i)\} : i \in \supp(\sigma) \big\}
+\]
+be the undirected edge set of the graph $G(\sigma) = ([n], E(\sigma))$. Thus each $2$-cycle $(u,v)$ of $\sigma$ contributes a single undirected edge $\{u,v\}$, and each $\ell$-cycle $(v_1,\dots,v_\ell)$ with $\ell \ge 3$ contributes an $\ell$-cycle of $\ell$ undirected edges.
+
+\subsection{Sufficiency and Equivalence of (ii), (iii), (iv)}
+
+\begin{proof}[Proof of \textup{(iii) $\Rightarrow$ (iv) $\Rightarrow$ (ii) $\Rightarrow$ (i)}]
+Assume (iii). Every $\sigma \in H$ decomposes uniquely as $\sigma = \prod_{s=1}^t \Delta_{m_s}(\pi_s)$ with $\pi_s \in S_{k_s}$, and $\chi(\sigma) = \prod_{s=1}^t \sgn(\pi_s)$. For any $A \in \Hp$,
+\[
+  \prod_{i \in U_s} a_{i, \Delta_{m_s}(\pi_s)(i)}
+  = \prod_{x=1}^{k_s} \prod_{j=1}^{m_s} a_{\phi_{s,j}(x), \phi_{s,j}(\pi_s(x))}
+  = \prod_{x=1}^{k_s} \left(\bigcirc_{j=1}^{m_s} A_{B_{s,j},B_{s,j}}\right)_{x, \pi_s(x)}.
+\]
+Summing over $(\pi_1,\dots,\pi_t) \in \prod_{s=1}^t S_{k_s}$ yields (iv).
+
+Assume (iv). For $A, B \in \Hp$, let $A^{(s)} := \bigcirc_{j=1}^{m_s} A_{B_{s,j},B_{s,j}} \in \mathcal{H}_{k_s}^+$ and $B^{(s)} := \bigcirc_{j=1}^{m_s} B_{B_{s,j},B_{s,j}} \in \mathcal{H}_{k_s}^+$ (positive semidefinite by Schur's product theorem). Since $(A \circ B)^{(s)} = A^{(s)} \circ B^{(s)}$, Oppenheim's determinant inequality~\cite{Oppenheim1930} gives
+\[
+  \det\!\big((A \circ B)^{(s)}\big) = \det(A^{(s)} \circ B^{(s)}) \ge \left(\prod_{x=1}^{k_s} A^{(s)}_{xx}\right)\det(B^{(s)}) = \left(\prod_{i \in U_s} a_{ii}\right)\det(B^{(s)}).
+\]
+Multiplying over $s = 1,\dots,t$ and over the fixed points $i \notin \bigcup_{s=1}^t U_s$ gives $d_\chi^H(A \circ B) \ge (\prod_{i=1}^n a_{ii})\, d_\chi^H(B)$, establishing (ii).
+
+Restricting (ii) to $A, B \in \Cn$ gives $d_\chi^H(A \circ B) \ge d_\chi^H(B)$, and swapping $A$ and $B$ yields $d_\chi^H(A \circ B) \ge \max\{d_\chi^H(A), d_\chi^H(B)\}$, which is (i).
+\end{proof}
+
+\subsection{Hereditary and Fourier-Torus Obstructions}
+
+We now prove (i) $\Rightarrow$ (iii). The proof rests on two elementary tools.
+
+\begin{lemma}[Block-Mask Hereditary Lemma]
+\label{lem:block-mask}
+Suppose $(H, \chi)$ is Hadamard-dilation on $\Cn$. For any set partition $\pi = \{I_1,\dots,I_r\}$ of $[n]$, let $K_\pi := \prod_{j=1}^r S_{I_j} \le S_n$ be the Young subgroup preserving every block of $\pi$. Then $(H \cap K_\pi, \chi|_{H \cap K_\pi})$ is also Hadamard-dilation on $\Cn$.
+\end{lemma}
+
+\begin{proof}
+The block-diagonal matrix $B_\pi := \bigoplus_{j=1}^r J_{I_j}$ lies in $\Cn$ and satisfies $B_\pi \circ B_\pi = B_\pi$. For any $X \in \Cn$, an entry $(X \circ B_\pi)_{i,\sigma(i)}$ equals $X_{i,\sigma(i)}$ if $i$ and $\sigma(i)$ belong to the same block of $\pi$ and equals $0$ otherwise. Hence $d_\chi^H(X \circ B_\pi) = d_\chi^{H \cap K_\pi}(X)$. For all $A, C \in \Cn$, both $A \circ B_\pi$ and $C \circ B_\pi$ lie in $\Cn$, so
+\[
+  d_\chi^{H \cap K_\pi}(A \circ C)
+  = d_\chi^H\big((A \circ C) \circ B_\pi\big)
+  = d_\chi^H\big((A \circ B_\pi) \circ (C \circ B_\pi)\big)
+  \ge \max\big\{d_\chi^{H \cap K_\pi}(A), d_\chi^{H \cap K_\pi}(C)\big\}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Fourier-Torus Edge-Monomial Obstruction, Case A]
+\label{lem:emo-caseA}
+Suppose $(H,\chi)$ is Hadamard-dilation on $\Cn$, and let $\sigma \in H \setminus \{e\}$ be a non-involution ($\sigma^2 \neq e$). Let $m := |\supp(\sigma)|$ and $S := \{\tau \in H \setminus \{e\} : E(\tau) \subseteq E(\sigma)\}$. If every $\tau \in S$ satisfies $|\supp(\tau)| = m$, then $S$ must contain at least one involution ($\tau_0^2 = e$). In particular, if every cycle of $\sigma$ has odd length (or if $S$ contains no involution), then there exists $\tau \in H \setminus \{e\}$ with $E(\tau) \subseteq E(\sigma)$ and $|\supp(\tau)| < m$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that every $\tau \in S$ satisfies $|\supp(\tau)| = m$ and $\tau^2 \neq e$. For each phase vector $\theta = (\theta_e)_{e \in E(\sigma)} \in \T^{E(\sigma)}$, define the Hermitian matrix $X(\theta)$ by $X(\theta)_{uv} = e^{i\theta_e}$ and $X(\theta)_{vu} = e^{-i\theta_e}$ for each $e = \{u,v\} \in E(\sigma)$ with $u < v$, and $X(\theta)_{ij} = 0$ otherwise. Since every vertex of $G(\sigma)$ has degree at most $2$, Gershgorin's circle theorem yields $\|X(\theta)\|_{\mathrm{op}} \le 2$, so $A(\theta) := I_n + \frac{1}{2} X(\theta) \in \Cn$ for all $\theta \in \T^{E(\sigma)}$.
+
+Because $A(\theta)$ has nonzero off-diagonal entries only on $E(\sigma)$, only permutations in $\{e\} \cup S$ contribute to $d_\chi^H(A(\theta))$, and every $\tau \in S$ has $|\supp(\tau)| = m$, giving the exact evaluation
+\[
+  d_\chi^H(A(\theta)) = 1 + 2^{-m} F(\theta), \qquad
+  F(\theta) := \sum_{\tau \in S} \chi(\tau) \phi_\tau(\theta), \qquad
+  \phi_\tau(\theta) := \prod_{i \in \supp(\tau)} X(\theta)_{i,\tau(i)}.
+\]
+Since $d_\chi^H(A(\theta)) \in \R$ for all Hermitian matrices, $F(\theta)$ is real-valued. Each $2$-cycle $\{u,v\}$ of a permutation $\tau \in S$ contributes $X(\theta)_{uv} X(\theta)_{vu} = 1$ to $\phi_\tau(\theta)$, whereas each $\ell$-cycle $C$ ($\ell \ge 3$) contributes a nontrivial character $\exp(i \sum_{e \in E(C)} \varepsilon_e \theta_e)$ with $\varepsilon_e \in \{\pm 1\}$ encoding the cyclic orientation of $C$. Because no $\tau \in S$ is an involution, every $\tau \in S$ possesses at least one cycle of length $\ge 3$, so every $\phi_\tau$ is a nontrivial character of $\T^{E(\sigma)}$. Consequently $\int_{\T^{E(\sigma)}} F(\theta)\,d\theta = 0$.
+
+On the other hand, on every cycle $C$ of $\sigma$ of length $\ge 3$, the character $\phi_\sigma$ has nonzero frequency along every edge of $E(C)$, which uniquely determines $\sigma|_C$ among permutations with edges in $E(C)$; and on every $2$-cycle $\{u,v\}$ of $\sigma$, the full-support condition $|\supp(\tau)| = m$ forces $\tau|_{\{u,v\}} = (u,v)$. Thus $\phi_\tau = \phi_\sigma$ for $\tau \in S$ implies $\tau = \sigma$. Therefore the $\phi_\sigma$-Fourier coefficient of $F$ is $\chi(\sigma) \neq 0$, so $F \not\equiv 0$. Since $F$ is continuous, real-valued, not identically zero, and has mean zero, there exists $\theta^* \in \T^{E(\sigma)}$ with $F(\theta^*) > 0$. Then
+\[
+  d_\chi^H(A(\theta^*)) = 1 + 2^{-m} F(\theta^*) > 1 = d_\chi^H(I_n) = d_\chi^H(A(\theta^*) \circ I_n),
+\]
+contradicting Hadamard-dilation.
+\end{proof}
+
+\subsection{Strong Induction on the Subgroup Order and Minimal-Support Involutions}
+
+We prove (i) $\Rightarrow$ (iii) by strong induction on $|H|$. The base case $|H| = 1$ is immediate ($t = 0$). Let $|H| > 1$ and assume that every Hadamard-dilation linear-character pair $(H', \chi')$ with $|H'| < |H|$ satisfies (iii). By dropping global fixed points of $H$ (which multiply $d_\chi^H(A)$ by $a_{ii} = 1$ on $\Cn$), we may assume without loss of generality that $H$ has no fixed points in $[n]$.
+
+Let $m_0 := \min_{\sigma \in H \setminus \{e\}} |\supp(\sigma)| \ge 2$, and let
+\[
+  \mathcal{M}_0 := \{ \tau \in H \setminus \{e\} : |\supp(\tau)| = m_0 \}.
+\]
+
+\begin{lemma}[Minimal-Support Elements]
+\label{lem:min-support}
+Every $\sigma \in \mathcal{M}_0$ is an involution ($\sigma^2 = e$) with $\chi(\sigma) = -1$. In particular, $m_0 = 2r$ is even for some $r \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma \in \mathcal{M}_0$ and $S := \{\tau \in H \setminus \{e\} : E(\tau) \subseteq E(\sigma)\}$. By minimality of $m_0$, every $\tau \in S$ has $|\supp(\tau)| = m_0$. Suppose $\sigma^2 \neq e$. By Lemma~\ref{lem:emo-caseA}, $S$ contains an involution $\tau_0$. Since $\supp(\tau_0) = \supp(\sigma)$ and $E(\tau_0) \subseteq E(\sigma)$, $\tau_0$ is a perfect matching of $G(\sigma)$, so every cycle of $\sigma$ of length $\ge 3$ has even length $2\ell \ge 4$. On each $2$-cycle of $\sigma$, $\tau_0\sigma$ is the identity. On each even cycle $C = (v_1, v_2, \dots, v_{2\ell})$ of $\sigma$ with $\tau_0|_C = (v_1 v_2)\cdots(v_{2\ell-1} v_{2\ell})$, we have $(\tau_0 \sigma)(v_{2j-1}) = \tau_0(v_{2j}) = v_{2j-1}$ while $(\tau_0 \sigma)(v_{2j}) = \tau_0(v_{2j+1}) = v_{2j+2} \neq v_{2j}$ (indices modulo $2\ell$). Since $\sigma$ has at least one cycle of length $\ge 4$, we obtain $0 < |\supp(\tau_0\sigma)| \le m_0 / 2 < m_0$, contradicting minimality of $m_0$.
+
+Thus $\sigma^2 = e$. Hence $E(\sigma)$ is a disjoint union of $m_0/2$ edges and $S = \{\sigma\}$. Testing $A = I_n + \frac{1}{2} X(0) \in \Cn$ gives $d_\chi^H(A) = 1 + \chi(\sigma) 2^{-m_0} \le d_\chi^H(I_n) = 1$. Since $\chi(\sigma)^2 = \chi(\sigma^2) = 1$, we have $\chi(\sigma) \in \{+1,-1\}$, forcing $\chi(\sigma) = -1$.
+\end{proof}
+
+\begin{lemma}[Commuting Minimal-Support Involutions Are Disjoint]
+\label{lem:commuting-disjoint}
+If $\tau_1, \tau_2 \in \mathcal{M}_0$ are distinct and commute ($\tau_1\tau_2 = \tau_2\tau_1$), then $\supp(\tau_1) \cap \supp(\tau_2) = \emptyset$.
+\end{lemma}
+
+\begin{proof}
+Form the bipartite multigraph $G(\tau_1, \tau_2)$ with red edges $E(\tau_1)$ and blue edges $E(\tau_2)$. Since $\tau_1$ and $\tau_2$ are commuting involutions, every connected component of $G(\tau_1, \tau_2)$ is either a shared edge (fixed by $\tau_1\tau_2$, count $s$), an alternating $4$-cycle (on which $\tau_1\tau_2$ swaps opposite vertices, count $c$), or an isolated red or blue edge (moved by $\tau_1\tau_2$, count $u$ of each color since $|E(\tau_1)| = |E(\tau_2)| = r$). Thus
+\[
+  m_0 = 2s + 4c + 2u, \qquad |\supp(\tau_1\tau_2)| = 4c + 4u.
+\]
+Suppose for contradiction that $\supp(\tau_1) \cap \supp(\tau_2) \neq \emptyset$, i.e., $s + c \ge 1$. Let $\pi_0$ be the orbit partition of the involution $\tau_1\tau_2$ (every $2$-cycle of $\tau_1\tau_2$ is a block of size $2$, every fixed point is a singleton). If $c \ge 1$, then on a $4$-cycle $(1,2,3,4)$ we have $\tau_1\tau_2 = (13)(24)$ while $\tau_1(1) = 2 \notin \{1,3\}$; if $s \ge 1$, then on a shared edge $\{a,b\}$ both $\{a\}$ and $\{b\}$ are singletons while $\tau_1(a) = b$. In either case $\tau_1 \notin K_{\pi_0}$, so $H \cap K_{\pi_0} \subsetneq H$.
+
+By Lemma~\ref{lem:block-mask} and the induction hypothesis, $H \cap K_{\pi_0} = \prod_{q=1}^F \Delta_{m_q}(S_2)$ with $\chi|_{H \cap K_{\pi_0}} = \bigotimes_{q=1}^F \sgn$ (every block of $\pi_0$ has size at most $2$). Because $\tau_1\tau_2 \in H \cap K_{\pi_0}$ has $\chi(\tau_1\tau_2) = (-1)(-1) = +1$, it must be a product of an even number ($\ge 2$) of pairwise disjoint generators $\rho_q \in (H \cap K_{\pi_0}) \setminus \{e\}$. The smallest such generator satisfies
+\[
+  |\supp(\rho_q)| \le \frac{1}{2}|\supp(\tau_1\tau_2)| = 2c + 2u < 2s + 4c + 2u = m_0,
+\]
+contradicting minimality of $m_0$.
+\end{proof}
+
+\begin{lemma}[Non-Commuting Minimal-Support Involutions Generate $\Delta_r(S_3)$]
+\label{lem:noncommuting-s3}
+If $\tau_1, \tau_2 \in \mathcal{M}_0$ do not commute, then every connected component of $G(\tau_1,\tau_2)$ is a $2$-edge alternating path, and $\langle \tau_1, \tau_2 \rangle = \Delta_r(S_3)$ (where $m_0 = 2r$).
+\end{lemma}
+
+\begin{proof}
+Let $\pi_{\mathrm{comp}}$ be the partition whose blocks are the connected components of $G(\tau_1,\tau_2)$ together with singletons outside $\supp(\tau_1) \cup \supp(\tau_2)$.
+
+\emph{Case 1: $H \cap K_{\pi_{\mathrm{comp}}} \subsetneq H$.} By Lemma~\ref{lem:block-mask} and the induction hypothesis, $H \cap K_{\pi_{\mathrm{comp}}} = \prod_s \Delta_{m_s}(S_{k_s})$ with $\chi = \bigotimes \sgn$. Since $\tau_1, \tau_2 \in \mathcal{M}_0$ have minimal support $m_0 = 2r$ in $H$, each must be a single diagonal transposition $\Delta_r((u,v))$ in a factor with $m_s = r$. Since they do not commute, they lie in the same factor $\Delta_r(S_{k_s})$ and share one index, so $\langle \tau_1, \tau_2 \rangle = \Delta_r(S_3)$ and $G(\tau_1,\tau_2)$ consists of $r$ disjoint $2$-edge paths.
+
+\emph{Case 2: $H \cap K_{\pi_{\mathrm{comp}}} = H$.} Since $H$ has no global fixed points, $[n] = \supp(\tau_1) \cup \supp(\tau_2)$, and every element of $H$ preserves every connected component of $G(\tau_1,\tau_2)$. Let $\sigma := \tau_1\tau_2 \in H \setminus \{e\}$, so $\chi(\sigma) = (-1)(-1) = +1$. Each connected component $K$ of $G(\tau_1,\tau_2)$ has $e(K) := e_1(K) + e_2(K)$ edges (with $\sum_K e(K) = 2r = m_0$) and contributes $v(K) := |\supp(\sigma) \cap K|$ moved vertices of $\sigma$:
+\begin{itemize}
+  \item shared edge: $e(K) = 2$, $v(K) = 0$ (two $1$-cycles of $\sigma$; $\tau_1$ swaps them);
+  \item isolated edge: $e(K) = 1$, $v(K) = 2$ (one $2$-cycle of $\sigma$);
+  \item alternating path of length $k \ge 2$: $e(K) = k$, $v(K) = k+1$ (one $(k+1)$-cycle of $\sigma$);
+  \item alternating even cycle of length $2\ell \ge 4$: $e(K) = 2\ell$, $v(K) = 2\ell$ (two $\ell$-cycles of $\sigma$; $\tau_1$ swaps them).
+\end{itemize}
+Let $\pi_1$ be the cycle partition of $\sigma$.
+
+\emph{Subcase 2a: $H \cap K_{\pi_1} \subsetneq H$.} By Lemma~\ref{lem:block-mask} and the induction hypothesis, $H \cap K_{\pi_1} = \prod_{s=1}^F \Delta_{m_s}(S_{k_s})$ with $\chi = \bigotimes \sgn$. Because $\sigma \in H \cap K_{\pi_1}$ acts transitively on every block of $\pi_1$, the nontrivial orbits of $H \cap K_{\pi_1}$ are precisely the nontrivial cycles of $\sigma$, so $|\supp(\sigma)| = \sum_{s=1}^F k_s m_s$. Every factor contains a diagonal transposition of support $2m_s \ge m_0$, so $m_s \ge m_0/2$. Because $\tau_1, \tau_2$ do not commute, at least one component $K$ is not an isolated edge and therefore satisfies $v(K) < 2 e(K)$, yielding $|\supp(\sigma)| = \sum_K v(K) < 2\sum_K e(K) = 2m_0$. If $F \ge 2$, then $\sum_{s=1}^F k_s m_s \ge \sum_{s=1}^F 2 m_s \ge F m_0 \ge 2 m_0$, a contradiction. Hence $F = 1$. Since $\chi(\sigma) = (-1)^{k_1 - 1} = +1$, $k_1 \ge 3$ must be odd. Thus every nontrivial cycle of $\sigma$ has odd length $k_1 \ge 3$, which rules out isolated edges (which yield $2$-cycles). For all remaining component types, $v(K) \le \frac{3}{2} e(K)$ with equality if and only if $K$ is a $2$-edge path. Hence
+\[
+  \frac{3}{2} m_0 \le \frac{k_1}{2} m_0 \le k_1 m_1 = |\supp(\sigma)| = \sum_K v(K) \le \frac{3}{2}\sum_K e(K) = \frac{3}{2} m_0.
+\]
+Equality forces $k_1 = 3$, $m_1 = r$, and every component $K$ to be a $2$-edge path.
+
+\emph{Subcase 2b: $H \cap K_{\pi_1} = H$.} Since $\tau_1 \in K_{\pi_1}$, $G(\tau_1,\tau_2)$ has neither shared edges nor alternating even cycles; every component is an alternating path of length $k \ge 1$. If all components have length $2$, the lemma holds. Suppose first that some component has length $k = 1$ or odd length $k \ge 3$. Since $\tau_1, \tau_2$ do not commute, $\sigma^2 \neq e$. Let $\pi_2$ be the cycle partition of $\sigma^2$. On an isolated edge ($k=1$), $\sigma^2$ fixes both vertices while $\tau_1$ or $\tau_2$ swaps them; on an odd-length path $k \ge 3$, $\sigma^2$ splits the even $(k+1)$-cycle into two $((k+1)/2)$-cycles swapped by $\tau_1$. Thus $H \cap K_{\pi_2} \subsetneq H$, so by the induction hypothesis $H \cap K_{\pi_2} = \prod_{s=1}^F \Delta_{m_s}(S_{k_s})$. Since $\chi(\sigma^2) = +1$ and $|\supp(\sigma^2)| \le |\supp(\sigma)| < 2 m_0$, the exact same count forces $F = 1$ and $k_1 \ge 3$ odd, whence $|\supp(\sigma^2)| = k_1 m_1 \ge \frac{3}{2} m_0$. Yet an isolated edge contributes $0 < \frac{3}{2}(1)$, a $2$-edge path contributes $3 = \frac{3}{2}(2)$, and a path of length $k \ge 3$ contributes at most $k+1 < \frac{3}{2} k$, giving the strict contradiction $|\supp(\sigma^2)| < \frac{3}{2} m_0$.
+
+Finally, suppose every component $P_j$ of $G(\tau_1,\tau_2)$ is a path of even length $2d_j \ge 2$, with $2d_{j_*} \ge 4$ for some $j_*$. Then $\sigma = \tau_1\tau_2$ is a product of disjoint odd cycles of lengths $2d_j + 1 \ge 3$ covering $[n]$. By Lemma~\ref{lem:emo-caseA}, there exists $\tau \in H \setminus \{e\}$ with $E(\tau) \subseteq E(\sigma)$ and $|\supp(\tau)| < n$. Pick a vertex $v_0 \in P_{j_0}$ fixed by $\tau$. Since $\sigma|_{P_{j_0}}$ is a transitive cycle on $P_{j_0}$ and $\sigma E(\sigma)\sigma^{-1} = E(\sigma)$, conjugating $\tau$ by a suitable power of $\sigma$ yields $\tau' = \sigma^a \tau \sigma^{-a} \in H \setminus \{e\}$ with $E(\tau') \subseteq E(\sigma)$ fixing the unique fixed point $w_{j_0}$ of $\tau_1$ on $P_{j_0}$. Since $\sigma$ moves $w_{j_0}$, the stabilizer $H_{w_{j_0}} := H \cap K_{\{\{w_{j_0}\}, [n]\setminus\{w_{j_0}\}\}}$ is a proper subgroup of $H$ containing both $\tau_1$ and $\tau'$. By the induction hypothesis, $H_{w_{j_0}} = \prod_s \Delta_{m_s}(S_{k_s})$, and $\tau_1 \in \mathcal{M}_0$ is a single diagonal transposition in one factor $\Delta_r(S_k)$. Since $H_{w_{j_0}}$ preserves $P_{j_0}$ and fixes $w_{j_0}$, the $d_{j_0}$ disjoint $2$-cycles of $\tau_1$ in $P_{j_0}\setminus\{w_{j_0}\}$ lie in $d_{j_0}$ disjoint $k$-orbits inside $P_{j_0}\setminus\{w_{j_0}\}$, forcing $k d_{j_0} \le 2 d_{j_0}$ and hence $k = 2$. Any other factor of $H_{w_{j_0}}$ must be supported inside $[n] \setminus \supp(\tau_1) = \{w_1,\dots,w_c\}$ (one vertex per component $P_j$); since $H$ preserves each $P_j$, any such factor is trivial. Therefore $H_{w_{j_0}} = \langle \tau_1 \rangle$, forcing $\tau' = \tau_1$ and hence $E(\tau_1) \subseteq E(\sigma)$. However, on the path $P_{j_*}$ of length $2d_{j_*} \ge 4$ labeled $(1,2,3,4,5,\dots,2d_{j_*}+1)$ with $\tau_1|_{P_{j_*}} = (12)(34)\cdots(2d_{j_*}-1, 2d_{j_*})$ and $\tau_2|_{P_{j_*}} = (23)(45)\cdots(2d_{j_*}, 2d_{j_*}+1)$, we compute $\sigma(3) = \tau_1(2) = 1 \neq 4$ and $\sigma(4) = \tau_1(5) \in \{5,6\} \neq 3$, so $\{3,4\} \in E(\tau_1) \setminus E(\sigma)$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Structure of $N = \langle \mathcal{M}_0 \rangle$]
+\label{prop:normal-core}
+The normal subgroup $N := \langle \mathcal{M}_0 \rangle \trianglelefteq H$ decomposes as
+\[
+  N = \prod_{i=1}^t \Delta_r(S_{k_i})
+\]
+acting on pairwise disjoint supports $U_1 \sqcup \dots \sqcup U_t \subseteq [n]$ with $k_i \ge 2$ and $2r = m_0$, and $\chi|_N = \bigotimes_{i=1}^t \sgn$.
+\end{proposition}
+
+\begin{proof}
+Consider the non-commutation graph $\Gamma$ on $\mathcal{M}_0$ (join $\tau_1, \tau_2$ if $\tau_1\tau_2 \neq \tau_2\tau_1$). By Lemma~\ref{lem:commuting-disjoint}, elements in distinct connected components of $\Gamma$ have pairwise disjoint supports, so $N = N_1 \times \dots \times N_t$ on pairwise disjoint supports $U_1,\dots,U_t$. Let $\mathcal{C}$ be one connected component of $\Gamma$ generating $N_1 = \langle \mathcal{C} \rangle$. If $|\mathcal{C}| = 1$, then $N_1 = \Delta_r(S_2)$. Otherwise pick a non-commuting pair in $\mathcal{C}$; by Lemma~\ref{lem:noncommuting-s3} they generate $\Delta_r(S_3)$. Choose a maximal subgroup $M = \Delta_r(S_k) \le N_1$ ($k \ge 3$) generated by a subset of $\mathcal{C}$, acting diagonally on $r$ disjoint $k$-sets $B_1,\dots,B_r$ via bijections $\phi_j: [k] \to B_j$.
+
+Suppose $\mathcal{C} \not\subseteq M$. By connectedness of $\Gamma$, there exists $\tau \in \mathcal{C} \setminus M$ not commuting with some $\tau_1 = \Delta_r((a,b)) \in M \cap \mathcal{C}$. By Lemma~\ref{lem:noncommuting-s3}, $\tau$ shares exactly one vertex with each $2$-cycle $\{\phi_j(a), \phi_j(b)\}$. We claim $\tau$ chooses the same index ($a$ or $b$) for all $j \in [r]$. Indeed, if $\tau$ moved $\phi_1(a)$ (fixing $\phi_1(b)$) and moved $\phi_2(b)$ (fixing $\phi_2(a)$), pick $c \in [k] \setminus \{a,b\}$ and consider $\tau_2 = \Delta_r((b,c)) \in M$. Since $\tau$ moves $\phi_2(b) \in \supp(\tau_2)$, Lemma~\ref{lem:commuting-disjoint} shows $\tau$ does not commute with $\tau_2$, so Lemma~\ref{lem:noncommuting-s3} forces $\tau$ to move $\phi_1(c)$ (since it fixes $\phi_1(b)$). Then $\tau$ moves both $\phi_1(a)$ and $\phi_1(c)$ of $\tau_3 = \Delta_r((a,c)) \in M$, violating Lemmas~\ref{lem:commuting-disjoint} and~\ref{lem:noncommuting-s3} (no two distinct elements of $\mathcal{M}_0$ share an edge or form a path of length $\ge 3$ or a cycle).
+
+Thus, up to swapping $a$ and $b$, $\tau$ swaps $\phi_j(a) \leftrightarrow x_j$ for all $j \in [r]$ and fixes $\phi_j(b)$. For each $j$, $x_j$ cannot lie in $B_j$ (if $x_j = \phi_j(c)$, then $\tau$ shares edge $\{\phi_j(a), \phi_j(c)\}$ with $\Delta_r((a,c)) \in M$, forcing $\tau = \Delta_r((a,c)) \in M$, contradiction). Nor can $x_j$ lie in $B_{j'}$ for $j' \neq j$: if $x_j = \phi_{j'}(a)$, then $G(\tau, \tau_1)$ contains the $3$-edge path $\phi_j(b) - \phi_j(a) - \phi_{j'}(a) - \phi_{j'}(b)$, contradicting Lemma~\ref{lem:noncommuting-s3}; if $x_j = \phi_{j'}(c)$ ($c \neq a$), then $\tau$ moves both $\phi_{j'}(a)$ and $\phi_{j'}(c)$ of $\Delta_r((a,c))$, again violating Lemmas~\ref{lem:commuting-disjoint} and~\ref{lem:noncommuting-s3}. Hence $x_1,\dots,x_r$ are pairwise distinct vertices outside $\bigcup_{j=1}^r B_j$. Setting $\phi_j(k+1) := x_j$ gives $\tau = \Delta_r((a,k+1))$ and $\langle M, \tau \rangle = \Delta_r(S_{k+1})$, contradicting maximality of $M$. Thus $\mathcal{C} \subseteq M = N_1$. Finally, $\chi(\tau) = -1$ for all $\tau \in \mathcal{M}_0$ forces $\chi|_N = \bigotimes_{i=1}^t \sgn$.
+\end{proof}
+
+\subsection{Eliminating Outer Extensions and Completing the Proof of Theorem~1}
+
+Let $U := \supp(N) = \bigsqcup_{i=1}^t U_i$, $V := [n] \setminus U$, and let $\pi_N$ be the partition whose blocks are the $N$-orbits $\{B_{i,j} : 1 \le i \le t,\, 1 \le j \le r\}$ together with $V$ (if $V \neq \emptyset$). Since $N \trianglelefteq H$, every $g \in H$ permutes the factors $\{N_i\}$ and the $N$-orbits $\{B_{i,j}\}$, and preserves $V$. We prove that $g|_U \in N$ for every $g \in H$.
+
+\paragraph{Step 3B-I: Ruling out $H \not\subseteq K_{\pi_N}$.}
+Suppose there exists $g \in H \setminus K_{\pi_N}$, so $g(B_{1,1}) \neq B_{1,1}$ for some factor $N_1 = \Delta_r(S_{k_1})$ (after reindexing). Note that $H_0 := H \cap K_{\pi_N} \subsetneq H$, so by the induction hypothesis $H_0 = \prod_s \Delta_{m_s}(S_{k_s})$. Since $N \le H_0$, every block inside $U$ is already an orbit of $N$, and each generator of $N_i$ fixes $V$ pointwise (preventing coupling with $V$) while no element of $H_0$ has support $< 2r = m_0$ (preventing decoupling of $N_i$), we have $H_0 = N \times H_V$ where $H_V := \{h \in H : \supp(h) \subseteq V\}$.
+
+\emph{Subcase 1A: $g(N_1) = N_1$ (hence $r \ge 2$ and $g$ induces a nontrivial permutation $\alpha \in S_r$ on $\{B_{1,1},\dots,B_{1,r}\}$).}
+Write $g(\phi_j(x)) = \phi_{\alpha(j)}(\beta_j(x))$ for $\beta_j \in S_{k_1}$. Since $g$ normalizes $\Delta_r(S_{k_1})$ and preserves support size $2r$ (excluding the outer automorphism of $S_6$, which sends transpositions to triple transpositions), $\beta_j \beta_1^{-1} \in Z(S_{k_1})$.
+\begin{itemize}
+  \item If $k_1 \ge 3$, then $Z(S_{k_1}) = \{e\}$, so replacing $g$ by $g' := g \cdot \Delta_r(\beta_1^{-1}) \in H \setminus K_{\pi_N}$ gives $g'(\phi_j(x)) = \phi_{\alpha(j)}(x)$ for all $j, x$. Let $W_1 := \{\phi_1(1),\dots,\phi_r(1)\}$ and $\pi_{W_1} := \{W_1,\, U_1 \setminus W_1,\, [n] \setminus U_1\}$. Since $\Delta_r((1,2)) \notin K_{\pi_{W_1}}$, we have $H \cap K_{\pi_{W_1}} \subsetneq H$, so by induction $H \cap K_{\pi_{W_1}} = \prod_s \Delta_{m_s}(S_{k_s})$. Both $g'$ and $\Delta_r((2,3))$ lie in $H \cap K_{\pi_{W_1}}$. The minimal-support involution $\Delta_r((2,3))$ is a diagonal transposition of one factor whose $r$ orbits lie inside $B_{1,1}\setminus\{\phi_1(1)\},\dots,B_{1,r}\setminus\{\phi_r(1)\}$, yet $g'$ maps $\phi_1(2)$ to $\phi_{\alpha(1)}(2)$ in a different orbit, impossible in $\prod_s \Delta_{m_s}(S_{k_s})$.
+  \item If $k_1 = 2$, write $B_{1,j} = \{a_j, b_j\}$ and $N_1 = \{e, \tau_1\}$ with $\tau_1 = \prod_{j=1}^r (a_j b_j)$. Let $C = \bigsqcup_{j=1}^\ell B_{1,j}$ ($\ell \ge 2$) be a nontrivial cycle of $\alpha$.
+  \begin{enumerate}[label=\textup{(\arabic*)}]
+    \item \emph{Cycle-splitting subcase:} Suppose there exists $g \in H$ preserving $N_1$ whose restriction to some nontrivial $\alpha$-cycle $C$ splits into two disjoint $\ell$-cycles $A_C = \{a_1,\dots,a_\ell\}$ and $B_C = \{b_1,\dots,b_\ell\}$. Let $\pi_C := \{A_C, B_C, [n] \setminus C\}$. Since $\tau_1 \notin K_{\pi_C}$, $H \cap K_{\pi_C} \subsetneq H$, so $H \cap K_{\pi_C} = \prod_q \Delta_{m_q}(S_{k_q})$. The factor moving $A_C$ contains a diagonal transposition $\rho \in H \cap K_{\pi_C}$ with $\rho^2 = e$, $\chi(\rho) = -1$, and $\rho(a_1) = a_2$. Since $\rho$ maps $a_1 \in U_1$ to $a_2 \in U_1$ and normalizes $N$, $\rho$ commutes with $\tau_1$ and swaps $B_{1,1} \leftrightarrow B_{1,2}$.
+    Choose $\rho \in H$ of \emph{minimal support} among all involutions with $\chi(\rho) = -1$ that commute with $\tau_1$ and swap at least one pair of blocks of $N_1$. Let $c \ge 1$ be the number of pairs of blocks of $N_1$ swapped by $\rho$, and $u$ the number of $2$-cycles of $\rho$ outside $U_1$. Then $|\supp(\rho)| = 4c + 2u$, while $\rho\tau_1$ is an involution with $\chi(\rho\tau_1) = +1$ and $|\supp(\rho\tau_1)| = 4c + 2(r - 2c) + 2u = 2r + 2u$. Let $\pi_{\rho\tau_1}$ be the orbit partition of $\rho\tau_1$. On $\{a_1, b_1, a_2, b_2\}$ we have $\rho\tau_1 = (a_1 b_2)(a_2 b_1)$, so $\tau_1 \notin K_{\pi_{\rho\tau_1}}$ and $H \cap K_{\pi_{\rho\tau_1}} \subsetneq H$. By induction, $\rho\tau_1$ splits into an even number ($\ge 2$) of pairwise disjoint involutions $\eta_1, \eta_2, \dots \in H$ with $\chi(\eta_q) = -1$ and $|\supp(\eta_q)| \ge m_0 = 2r$. The factor $\eta_1$ containing $(a_1, b_2)$ satisfies $\eta_1(a_1) = b_2 \in U_1$, hence normalizes $N_1$, commutes with $\tau_1$, swaps $B_{1,1} \leftrightarrow B_{1,2}$, and satisfies
+    \[
+      |\supp(\eta_1)| \le |\supp(\rho\tau_1)| - |\supp(\eta_2)| \le (2r + 2u) - 2r = 2u < 4c + 2u = |\supp(\rho)|,
+    \]
+    contradicting minimality of $|\supp(\rho)|$.
+    \item \emph{Single-$2\ell$-cycle subcase:} Having eliminated (1) globally, suppose $g|_C$ is a single $2\ell$-cycle $(a_1,\dots,a_\ell,b_1,\dots,b_\ell)$. If $\ell$ is odd, then $(g\tau_1)|_C$ splits into two disjoint $\ell$-cycles, reducing to (1). If $\ell$ is even, then $g^{\ell/2}$ acts as a $4$-cycle $(a_1, a_{1+\ell/2}, b_1, b_{1+\ell/2})$ on $C' = B_{1,1} \cup B_{1,1+\ell/2}$. Choose $g' \in H$ of \emph{minimal support} among all elements of $H$ acting as a $4$-cycle on at least one pair $C' = B_{1,j} \cup B_{1,j'}$ of $N_1$-blocks. Let $S := \{\tau \in H \setminus \{e\} : E(\tau) \subseteq E(g')\}$. No $\tau \in S$ can restrict to a perfect matching on $C'$ (which would fall into (1), already eliminated), nor to a single edge on $C'$ (which breaks the $N$-orbit partition $\{B_{i,j}\}$), nor to a $4$-cycle on $C'$ with $|\supp(\tau)| < |\supp(g')|$ (by minimality of $|\supp(g')|$). Thus $S$ contains no involution of support $|\supp(g')|$. By Lemma~\ref{lem:emo-caseA}, there exists $\tau \in S$ with $|\supp(\tau)| < |\supp(g')|$, and the observations above force $\tau|_{C'} = \id$. Thus $\tau \in \Stab_H(a_1) \subsetneq H$, so by induction $\Stab_H(a_1) = \prod_q \Delta_{m_q}(S_{k_q})$ contains a diagonal transposition $\rho$ with $E(\rho) \subseteq E(\tau) \subseteq E(g')$ and $\rho|_{C'} = \id$. Since every $2$-cycle $\{x,y\}$ of $\rho$ is an edge of $E(g')$, the product $\rho g'$ fixes at least one endpoint of every $2$-cycle of $\rho$ while leaving $\supp(g')^c$ fixed and preserving $(g')|_{C'}$. Hence $|\supp(\rho g')| < |\supp(g')|$, contradicting minimality of $|\supp(g')|$.
+  \end{enumerate}
+\end{itemize}
+
+\emph{Subcase 1B: $g(N_1) = N_2 \neq N_1$ (with Subcase 1A already eliminated).}
+Let $N_1 \to N_2 \to \dots \to N_L \to N_1$ ($L \ge 2$) be the cycle of factors under $\langle g \rangle$. Multiplying $g$ on the right by an element of $N_1 \times \dots \times N_L$, we may assume $g(\phi_{s,j}(x)) = \phi_{s+1,j}(x)$ for $1 \le s < L$.
+\begin{itemize}
+  \item If $k_1 \ge 3$, then as in Subcase 1A we may arrange $g(\phi_{L,j}(x)) = \phi_{1,\alpha(j)}(x)$, so $g$ preserves $W_1 := \{\phi_{s,j}(1)\}$ while $\Delta_r((1,2)) \in N_1$ does not; applying induction to $H \cap K_{\{W_1, (\bigcup U_s)\setminus W_1, [n]\setminus \bigcup U_s\}} \subsetneq H$ yields an immediate contradiction with $\Delta_r((2,3)) \in N_1$.
+  \item If $k_1 = 2$, let $C$ be the $\langle g \rangle$-cycle of $B_{1,1}$, of block-length $\ell = d L$. If $g|_C$ is a single $2\ell$-cycle and $d$ is even, then $g^L$ preserves $N_1$ and permutes its blocks nontrivially, contradicting Subcase 1A; if $d$ is odd, then $(g \tau_1)|_C$ flips parity $d$ times and splits into two $\ell$-cycles. Thus we may assume $g|_C$ splits into two disjoint $\ell$-cycles $A_C, B_C$. Applying induction to $H \cap K_{\{A_C, B_C, [n]\setminus C\}} \subsetneq H$ yields a diagonal transposition $\rho \in H$ ($\rho^2 = e$, $\chi(\rho) = -1$) swapping $N_1 \leftrightarrow N_2$.
+  Choose $\rho \in H$ of \emph{minimal support} among all involutions with $\chi(\rho) = -1$ that swap at least one pair of $k_1 = 2$ factors $N_1 \leftrightarrow N_2$. Write $\rho(a_{1,j}) = a_{2,\gamma(j)}$, $\rho(b_{1,j}) = b_{2,\gamma(j)}$ ($j=1,\dots,r$), and let $\sigma := \rho\tau_1$. On $U_1 \cup U_2$, $\sigma$ consists of $r$ disjoint $4$-cycles $C_j = (a_{1,j}, b_{2,\gamma(j)}, b_{1,j}, a_{2,\gamma(j)})$ ($j=1,\dots,r$); outside $U_1 \cup U_2$, $\sigma$ equals $\rho$ (disjoint $2$-cycles). Note $|\supp(\sigma)| = |\supp(\rho)| =: m$.
+
+  We claim that no $\eta \in H \setminus \{e\}$ satisfies $E(\eta) \subseteq E(\sigma)$ and $|\supp(\eta)| < m$. Indeed:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item If $\eta$ fixes $U_1 \cup U_2$ pointwise, then $\eta \in \Stab_H(a_{1,1}) \subsetneq H$, which by induction contains a diagonal transposition $\eta'$ with $E(\eta') \subseteq E(\rho) \setminus (U_1 \cup U_2)$ and $\chi(\eta') = -1$. Then $\rho\eta'$ is an involution with $\chi(\rho\eta') = +1$ and $|\supp(\rho\eta')| < m$. Since $\tau_1 \notin K_{\pi_{\rho\eta'}}$, induction on $H \cap K_{\pi_{\rho\eta'}} \subsetneq H$ splits $\rho\eta'$ into $\ge 2$ disjoint involutions with $\chi = -1$, and the factor moving $a_{1,1}$ swaps $N_1 \leftrightarrow N_2$ with support $< m$, contradicting minimality of $|\supp(\rho)|$.
+    \item If $\eta$ moves some vertex of $U_1 \cup U_2$, then preserving the $N$-orbit partition forces $\eta$ to map $N_1 \leftrightarrow N_2$ and hence move all $r$ cycles $C_1,\dots,C_r$. On each $C_j$, $\eta|_{C_j} \in \{M_j^+, M_j^-, C_j^{\pm 1}\}$ (where $M_j^+ = \rho|_{C_j}$ and $M_j^- = (\rho\tau_1\tau_2)|_{C_j}$). Notice $(\eta^2)|_{U_1 \cup U_2} \in H_0 = N \times H_V$ flips precisely those blocks $B_{1,j}$ where $\eta|_{C_j} = C_j^{\pm 1}$; since $N_1 = \{e, \tau_1\}$ flips either $0$ or all $r$ blocks, $\eta$ is either an involution on all $C_j$ or a $4$-cycle on all $C_j$. In the $4$-cycle case, replacing $\eta$ by the involution $\eta\tau_1$ (which has the same support $< m$ and swaps $N_1 \leftrightarrow N_2$) reduces to the involution case; in the involution case, either $\chi(\eta) = -1$ (contradicting minimality of $|\supp(\rho)|$) or $\chi(\eta) = +1$, in which case induction on $H \cap K_{\pi_\eta} \subsetneq H$ produces a factor with $\chi = -1$ swapping $N_1 \leftrightarrow N_2$ of support $< |\supp(\eta)| < m$, contradiction.
+  \end{enumerate}
+  Next, let $S := \{\eta \in H \setminus \{e\} : E(\eta) \subseteq E(\sigma)\}$, so every $\eta \in S$ has $|\supp(\eta)| = m$ and agrees with $\rho$ outside $U_1 \cup U_2$. By the same argument on $\rho\eta \in H_0 = N \times H_V$ (which flips only those blocks $B_{1,j}$ where $\eta|_{C_j}$ differs from $M_j^+$ on $U_1$), $\eta$ cannot mix $M_j^+$ and $M_{j'}^-$ nor mix $C_j$ and $C_{j'}^{-1}$ across different $j, j'$. Therefore $S = \{\rho,\, \rho\tau_1\tau_2,\, \sigma,\, \sigma^{-1}\}$ has exactly four elements, with $\chi(\rho) = \chi(\rho\tau_1\tau_2) = -1$ and $\chi(\sigma) = \chi(\sigma^{-1}) = +1$. Taking $A := I_n + \frac{1}{2} X(0) \in \Cn$ supported on $E(\sigma)$ and the matching block-mask $B_\rho := \bigoplus_{e \in E(\rho)} J_e \oplus I_{[n]\setminus\supp(\rho)} \in \Cn$, we obtain
+  \[
+    d_\chi^H(A) = 1 + 2^{-m}(-1 - 1 + 1 + 1) = 1 > 1 - 2^{-m} = d_\chi^H(A \circ B_\rho),
+  \]
+  contradicting Hadamard-dilation.
+\end{itemize}
+
+\paragraph{Step 3B-II: Finishing when $H \subseteq K_{\pi_N}$.}
+Now every $g \in H$ preserves every $N$-orbit $B_{i,j}$. On any factor $N_i = \Delta_r(S_{k_i})$ with $k_i \ge 3$, $Z(S_{k_i}) = \{e\}$ and preservation of support size $2r$ force $g|_{U_i} \in N_i$. On any factor $N_i = \{e, \tau_i\}$ with $k_i = 2$, $g$ flips some subset of $s \in \{0,1,\dots,r\}$ blocks $B_{i,j}$ of $N_i$. Suppose some $g \in H$ has $1 \le s \le r - 1$ (say fixing $B_{1,j_0}$ and flipping $B_{1,j_1}$). Applying induction to $\Stab_H(a_{1,j_0}) \subsetneq H$ yields an involution $\rho \in H \subseteq K_{\pi_N}$ with $\chi(\rho) = -1$ that fixes $B_{1,j_0}$ and flips $B_{1,j_1}$. Choose such an involution $\rho$ of \emph{minimal support}, flipping $s$ blocks of $N_1$ ($1 \le s \le r-1$) and having $u$ disjoint $2$-cycles outside $U_1$, so $|\supp(\rho)| = 2s + 2u$. Then $\rho\tau_1$ is an involution with $\chi(\rho\tau_1) = +1$, $|\supp(\rho\tau_1)| = 2(r - s) + 2u$, fixing $B_{1,j_1}$ and flipping $B_{1,j_0}$. Since $\tau_1 \notin K_{\pi_{\rho\tau_1}}$, induction on $H \cap K_{\pi_{\rho\tau_1}} \subsetneq H$ splits $\rho\tau_1$ into $\ge 2$ disjoint involutions $\eta_1, \eta_2, \dots$ with $\chi(\eta_q) = -1$ and $|\supp(\eta_q)| \ge 2r$. The factor $\eta_1$ flipping $B_{1,j_0}$ fixes $B_{1,j_1}$ and satisfies
+\[
+  |\supp(\eta_1)| \le |\supp(\rho\tau_1)| - |\supp(\eta_2)| \le \big(2(r - s) + 2u\big) - 2r = 2u - 2s < 2s + 2u = |\supp(\rho)|,
+\]
+contradicting minimality of $|\supp(\rho)|$.
+
+Hence $g|_U \in N$ for every $g \in H$, so $H = N \times H_V$. Since $|N| \ge 2$, $|H_V| < |H|$. By Lemma~\ref{lem:block-mask} (using blocks $\{V\}$ and singletons in $U$) and the induction hypothesis, $H_V$ satisfies (iii), and therefore $H = N \times H_V$ satisfies (iii). This completes the proof of Theorem~\ref{thm:linear-classification}. \qed
+
+\subsection{Explicit Wreath-Product Refutation and Separation from Hadamard's Bound}
+
+\begin{proposition}[Wreath Products Fail Hadamard-Dilation]
+\label{prop:wreath}
+Let $k, m \ge 2$, $n = km$, and $H = S_k \wr S_m \le S_n$ with linear character $\chi(\pi_1,\dots,\pi_m; \tau) = \sgn(\tau)\prod_{j=1}^m \sgn(\pi_j)$. Setting $c := \frac{1}{k(m-1)}$, the matrices
+\[
+  A := I_{mk} + c(J_m - I_m) \otimes J_k \in \mathcal{C}_{mk}, \qquad B := J_m \otimes I_k \in \mathcal{C}_{mk}
+\]
+satisfy $d_\chi^{S_k \wr S_m}(A) = 1$ and
+\[
+  d_\chi^{S_k \wr S_m}(A \circ B) = (1 - c^k)^{m-1}\big(1 + (m-1)c^k\big) < 1 = d_\chi^{S_k \wr S_m}(A).
+\]
+\end{proposition}
+
+\begin{proof}
+Because $A$ has off-diagonal row sum $(m-1)k \cdot c = 1$, Gershgorin's circle theorem guarantees $A \succeq 0$ (hence $A \in \mathcal{C}_{mk}$); clearly $B \in \mathcal{C}_{mk}$ as a direct sum of $k$ copies of $J_m$. For $A$, every diagonal block is $I_k$, so the base subgroup $S_k^m$ contributes only $e$ (value $1$). For any $\tau \in S_m \setminus \{e\}$, pick $j$ with $\tau(j) \neq j$; since the off-diagonal block $A_{j,\tau(j)} = c J_k$ has constant entries, the product $\prod_i A_{i, (\tau \cdot \pi)(i)}$ is independent of $\pi_j \in S_k$, and $\sum_{\pi_j \in S_k} \sgn(\pi_j) = 0$ annihilates the entire coset $\tau S_k^m$. Thus $d_\chi^H(A) = 1$.
+
+For $A \circ B = I_{mk} + c(J_m - I_m) \otimes I_k$, the off-diagonal blocks are $c I_k$, so the only surviving permutations in $S_k \wr S_m$ are the $m!$ diagonal top permutations $\Delta_k(\tau)$ ($\tau \in S_m$). For each $\tau \in S_m$, we have $\prod_{i=1}^{mk} (A \circ B)_{i, \Delta_k(\tau)(i)} = \prod_{j=1}^m ((1 - c^k) I_m + c^k J_m)_{j,\tau(j)}$, so
+\[
+  d_\chi^H(A \circ B) = \det\big((1 - c^k) I_m + c^k J_m\big) = (1 - c^k)^{m-1}\big(1 + (m-1)c^k\big).
+\]
+Since $0 < c^k < 1$ and $m \ge 2$, the strict Bernoulli inequality (verified in Lean~4 by \texttt{bernoulli\_\allowbreak strict\_\allowbreak wreath}) gives $(1 - c^k)^{m-1}(1 + (m-1)c^k) < 1$.
+\end{proof}
+
+\begin{remark}[Hadamard's Upper Bound Does Not Imply Hadamard-Dilation]
+\label{rem:d4-hadamard}
+For $k = m = 2$, $S_2 \wr S_2 = D_4 \le S_4$ with $\chi = \sgn \wr \sgn$ (equal to $+1$ on rotations and $-1$ on reflections) gives $d_\chi^{D_4}(A) = \det\big(\begin{smallmatrix} \det A_{11} & \det A_{12} \\ \det A_{21} & \det A_{22} \end{smallmatrix}\big)$ for $2 \times 2$ blocks $A_{ij}$. Because the $2 \times 2$ second compound matrix $C_2(A)$ of $A \in \mathcal{C}_4$ is positive semidefinite with diagonal entries $\det A_{11}, \det A_{22} \le 1$, Hadamard's inequality applied to the $2 \times 2$ principal submatrix of $C_2(A)$ yields $d_\chi^{D_4}(A) \le (\det A_{11})(\det A_{22}) \le 1 = d_\chi^{D_4}(I_4)$ for \emph{all} $A \in \mathcal{C}_4$. Yet Proposition~\ref{prop:wreath} (with $c = 1/2$) gives $d_\chi^{D_4}(A) = 1$ and $d_\chi^{D_4}(A \circ B) = 1 - (1/2)^4 = 15/16 < 1$. Thus Hadamard-dilation is strictly stronger than Hadamard's upper bound even for linear characters.
+\end{remark}
+
+% ===========================================================================
+\section{Proof of Theorem~2: Higher-Degree Constructions and Low-Dimension Classification}
+\label{sec:higher}
+
+\subsection{Proof of Theorem~2(a): Closure and Infinite Families}
+
+\begin{proof}[Proof of Theorem~\ref{thm:higher-degree}\textup{(a)}]
+Let $(H_1, \chi_1)$ on $U_1$ and $(H_2, \chi_2)$ on $U_2$ ($U_1 \cap U_2 = \emptyset$) satisfy Oppenheim's inequality on $\mathcal{H}_{|U_1|}^+$ and $\mathcal{H}_{|U_2|}^+$. By Schur's theorem~\cite{Schur1918}, $d_{\chi_r}^{H_r} \ge 0$ on $\mathcal{H}_{|U_r|}^+$, so for $A, B \in \mathcal{H}_{|U_1|+|U_2|}^+$,
+\[
+  d_{\chi_1 \otimes \chi_2}^{H_1 \times H_2}(A \circ B)
+  = d_{\chi_1}^{H_1}(A_{U_1} \circ B_{U_1})\, d_{\chi_2}^{H_2}(A_{U_2} \circ B_{U_2})
+  \ge \left(\prod_{i \in U_1 \cup U_2} a_{ii}\right) d_{\chi_1 \otimes \chi_2}^{H_1 \times H_2}(B).
+\]
+Likewise, if $(H,\chi)$ satisfies Oppenheim's inequality on $\mathcal{H}_k^+$, then for any $m \ge 1$ and $A, B \in \mathcal{H}_{mk}^+$, setting $A^{\circ} := \bigcirc_{j=1}^m A_{B_j, B_j}$ and $B^{\circ} := \bigcirc_{j=1}^m B_{B_j, B_j}$ gives
+\[
+  d_\chi^{\Delta_m(H)}(A \circ B)
+  = d_\chi^H(A^{\circ} \circ B^{\circ})
+  \ge \left(\prod_{x=1}^k A^{\circ}_{xx}\right) d_\chi^H(B^{\circ})
+  = \left(\prod_{i=1}^{mk} a_{ii}\right) d_\chi^{\Delta_m(H)}(B).
+\]
+
+Now let $q \ge 2$, $n = 2^q$, $V := \F_{2^q}^+ \cong C_2^q$ acting regularly on $\F_{2^q}$ by translations $\tau_v(x) = x + v$, and $H := \AGL_1(\F_{2^q}) = V \rtimes \F_{2^q}^\times \le S_{2^q}$ of order $2^q(2^q - 1)$. Pick any nontrivial linear character $\psi: V \to \{\pm 1\}$ and set $\chi := \Ind_V^H(\psi)$. Since $\F_{2^q}^\times$ acts freely and transitively on $\widehat{V} \setminus \{1\}$, Mackey's irreducibility criterion guarantees that $\chi$ is an irreducible character of $H$ of degree $2^q - 1$ (equivalently, $\sum_{g \in H} |\chi(g)|^2 = (2^q - 1)^2 + (2^q - 1)(-1)^2 = 2^q(2^q - 1) = |H|$, formally verified as \texttt{agl1\_irreducibility\_norm}). Evaluating $\chi$:
+\[
+  \chi(e) = 2^q - 1, \qquad
+  \chi(\tau_v) = \sum_{\psi' \in \widehat{V}\setminus\{1\}} \psi'(v) = -1 \quad (v \in V \setminus \{0\}), \qquad
+  \chi(g) = 0 \quad (g \notin V).
+\]
+Every $\tau_v$ ($v \neq 0$) is a fixed-point-free involution, so $\langle \tau_v \rangle = \Delta_{2^{q-1}}(S_2) \le S_{2^q}$. Therefore, for every $A \in \mathcal{H}_{2^q}^+$,
+\[
+  d_\chi^{\AGL_1(\F_{2^q})}(A)
+  = (2^q - 1)\prod_{x \in \F_{2^q}} a_{xx} - \sum_{v \in V \setminus \{0\}} \prod_{\{x, x+v\}} |a_{x, x+v}|^2
+  = \sum_{v \in V \setminus \{0\}} d_{\sgn}^{\langle \tau_v \rangle}(A).
+\]
+By Theorem~\ref{thm:linear-classification}, every summand $d_{\sgn}^{\langle \tau_v \rangle}$ satisfies Oppenheim's inequality on $\mathcal{H}_{2^q}^+$; summing over $v \in V \setminus \{0\}$ yields Oppenheim's inequality for $(\AGL_1(\F_{2^q}), \chi)$.
+
+Similarly, for $D_4 = \langle (1234), (13) \rangle \le S_4$, its unique irreducible character $\chi_2$ of degree $2$ satisfies $\chi_2(e) = 2$, $\chi_2((13)(24)) = -2$, and $\chi_2(g) = 0$ elsewhere, giving $d_{\chi_2}^{D_4}(A) = 2 d_{\sgn}^{\Delta_2(S_2)}(A)$, which satisfies Oppenheim's inequality on $\mathcal{H}_4^+$. Combined with Merris's second immanant $(S_k, \chi^{(2,1^{k-2})})$ ($k \ge 4$) and the two closure operations above, this produces infinitely many higher-degree irreducible Hadamard-dilation pairs in every dimension $n \ge 4$.
+\end{proof}
+
+\subsection{Proof of Theorem~2(b): Complete Classification for Small Dimensions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:higher-degree}\textup{(b)}]
+For $n = 1$ and $n = 2$, all subgroups of $S_n$ are abelian, so every irreducible character has degree $1$ and Theorem~\ref{thm:linear-classification} gives the exact counts ($1$ of $1$ in $S_1$; $2$ of $3$ in $S_2$).
+
+For $n = 3$, $S_3$ has $6$ subgroups in $4$ conjugacy classes, yielding $13$ irreducible pairs: $12$ have degree $1$ (of which Theorem~\ref{thm:linear-classification} certifies $5$ passing and $7$ failing), and the sole higher-degree pair is $(S_3, \chi^{(2,1)})$ ($\deg 2$). Taking $A_3 = \frac{3}{2} I_3 - \frac{1}{2} J_3 \in \mathcal{C}_3$ (eigenvalues $0, \frac{3}{2}, \frac{3}{2}$) and $B = I_3 \in \mathcal{C}_3$, since $\chi^{(2,1)}$ equals $2$ on $e$, $0$ on transpositions, and $-1$ on $3$-cycles, we obtain
+\[
+  d_{(2,1)}^{S_3}(A_3) = 2 - 2\left(-\frac{1}{2}\right)^3 = \frac{9}{4} > 2 = d_{(2,1)}^{S_3}(I_3) = d_{(2,1)}^{S_3}(A_3 \circ I_3),
+\]
+refuting $(S_3, \chi^{(2,1)})$.
+
+For $n = 4$, $S_4$ has $30$ subgroups in $11$ conjugacy classes, yielding $95$ irreducible pairs:
+\begin{itemize}
+  \item $86$ pairs have degree $1$; Theorem~\ref{thm:linear-classification} classifies them completely into $18$ passing pairs ($\{e\}$ ($1$), $\Delta_2(S_2)$ ($3$), $S_2 \times S_1^2$ ($6$), $S_2 \times S_2$ ($3$), $S_3 \times S_1$ ($4$), $S_4(\det)$ ($1$)) and $68$ failing pairs.
+  \item Only $9$ pairs in $S_4$ have degree $\ge 2$ (falling into $6$ conjugacy classes):
+  \begin{enumerate}[label=\textup{(\arabic*)}]
+    \item $(D_4, \chi_2)$ ($\deg 2$, $3$ conjugates): passes by Theorem~\ref{thm:higher-degree}(a).
+    \item $(A_4, \chi_3) = (\AGL_1(\F_4), \chi_3)$ ($\deg 3$, $1$ conjugate): passes by Theorem~\ref{thm:higher-degree}(a).
+    \item $(S_4, \chi^{(2,1,1)})$ ($\deg 3$, $1$ conjugate): passes by Merris~\cite{Merris1987}.
+    \item $(S_3 \times S_1, \chi^{(2,1)})$ ($\deg 2$, $4$ conjugates): refuted by $A = A_3 \oplus (1) \in \mathcal{C}_4$, $B = I_4$, giving $9/4 > 2$.
+    \item $(S_4, \chi^{(2,2)})$ ($\deg 2$, $1$ conjugate): $\chi^{(2,2)}$ takes value $2$ on $e$ and double transpositions, $0$ on transpositions and $4$-cycles, and $-1$ on $3$-cycles. Taking $A = J_2 \oplus J_2 \in \mathcal{C}_4$ and $B = I_4$ gives $d_{(2,2)}^{S_4}(J_2 \oplus J_2) = 2 + 2 = 4 > 2 = d_{(2,2)}^{S_4}(I_4)$.
+    \item $(S_4, \chi^{(3,1)})$ ($\deg 3$, $1$ conjugate): $\chi^{(3,1)}$ takes value $3$ on $e$, $1$ on transpositions, and $0$ on $3$-cycles. Taking $A = J_3 \oplus I_1 \in \mathcal{C}_4$ and $B = I_4$ gives $d_{(3,1)}^{S_4}(J_3 \oplus I_1) = 3 + 3(1) + 2(0) = 6 > 3 = d_{(3,1)}^{S_4}(I_4)$.
+  \end{enumerate}
+\end{itemize}
+This accounts for all $18 + 5 = 23$ passing pairs and $68 + 4 = 72$ failing pairs in $S_4$. Complete rational and cyclotomic witnesses for every one of the $11$ subgroup classes of $S_4$ are tabulated in Appendix~\ref{app:certificates} and certified in exact zero-float arithmetic by \texttt{verify/verify\_zero\_float.py}.
+\end{proof}
+
+% ===========================================================================
+\section{Proof of Theorem~3: Refutation of Merris's 1987 Conjecture}
+\label{sec:merris}
+
+\begin{proof}[Proof of Theorem~\ref{thm:merris-refutation}]
+\emph{Part (a).} Recall the classical Frobenius generating function for single-hook characters of $S_n$: for every $\sigma \in S_n$ with cycle lengths $c_1,\dots,c_\ell$ ($\sum c_j = n$),
+\begin{equation}
+\label{eq:hook-gf}
+  \sum_{r=0}^{n-1} (-1)^r \chi^{(n-r, 1^r)}(\sigma)\, z^r = \frac{1}{1 - z} \prod_{j=1}^\ell (1 - z^{c_j}).
+\end{equation}
+(Indeed, the right-hand side is the polynomial $\prod_{j=1}^\ell (1 - z^{c_j})/(1-z)$, and expanding the product recovers the Murnaghan-Nakayama rule for removing border strips from the hook $(n-r, 1^r)$.)
+
+For any integer $a \ge 1$, sum $\prod_{c \in \mathrm{cycles}(\pi)} (1 - z^c)$ over $\pi \in S_a$. By the exponential formula for permutations (with cycle weight $w_m = 1 - z^m$),
+\[
+  \sum_{a=0}^\infty \left(\sum_{\pi \in S_a} \prod_{c \in \mathrm{cycles}(\pi)} (1 - z^c)\right) \frac{u^a}{a!}
+  = \exp\!\left(\sum_{m=1}^\infty (1 - z^m)\frac{u^m}{m}\right)
+  = \frac{1 - zu}{1 - u}
+  = 1 + (1 - z)\sum_{a=1}^\infty u^a.
+\]
+Extracting the coefficient of $u^a / a!$ yields the exact identity
+\[
+  \sum_{\pi \in S_a} \prod_{c \in \mathrm{cycles}(\pi)} (1 - z^c) = a!\,(1 - z) \qquad \text{for every } a \ge 1.
+\]
+Now let $B = \bigoplus_{i=1}^r J_{a_i} \in \Cn$ ($\sum_{i=1}^r a_i = n$, $a_i \ge 1$). A permutation $\sigma \in S_n$ has $\prod_{i=1}^n b_{i,\sigma(i)} = 1$ if $\sigma$ lies in the Young subgroup $S_{a_1} \times \dots \times S_{a_r}$ and $0$ otherwise. Summing~\eqref{eq:hook-gf} over $\sigma \in S_{a_1} \times \dots \times S_{a_r}$ therefore gives
+\[
+  \sum_{j=0}^{n-1} (-1)^j d_{n-j}(B)\, z^j
+  = \frac{1}{1 - z} \prod_{i=1}^r \big(a_i!\,(1 - z)\big)
+  = \left(\prod_{i=1}^r a_i!\right) (1 - z)^{r-1}.
+\]
+Extracting the coefficient of $(-z)^{n-k}$ yields $d_k(B) = (\prod_{i=1}^r a_i!)\binom{r-1}{n-k}$.
+
+\emph{Part (b).} Take $n = 2k$, $A = I_{2k} \in \mathcal{C}_{2k}$, and $B = J_{k-1} \oplus I_{k+1} \in \mathcal{C}_{2k}$ ($r = k + 2$ blocks of sizes $k-1, 1,\dots,1$). By Part (a),
+\[
+  d_k(A \circ B) = d_k(I_{2k}) = \binom{2k - 1}{k - 1}, \qquad
+  d_k(B) = (k - 1)!\binom{k + 1}{k} = (k - 1)!(k + 1).
+\]
+We prove $a_k := (k - 1)!(k + 1) > \binom{2k - 1}{k - 1} =: b_k$ for all $k \ge 5$ by induction on $k$ (formally verified in Lean~4 as \texttt{merris\_refutation\_all\_k\_ge\_5}). For $k = 5$, $a_5 = 4! \cdot 6 = 144 > 126 = \binom{9}{4} = b_5$. For the induction step, the binomial identity $(k + 1) b_{k+1} = 2(2k + 1) b_k$ and the factorial identity $(k + 1) a_{k+1} = k(k + 2) a_k$ satisfy
+\[
+  k(k + 2) - 2(2k + 1) = k^2 - 2k - 2 = (k - 1)^2 - 3 \ge 13 > 0 \qquad (k \ge 5),
+\]
+whence $(k + 1) a_{k+1} = k(k + 2) a_k > 2(2k + 1) b_k = (k + 1) b_{k+1}$ and $a_{k+1} > b_{k+1}$. Likewise, for $B' = J_k \oplus I_k$ ($r = k + 1$ blocks), Part~(a) gives $d_k(B') = k!$. At $k = 6$, $6! = 720 > 462 = \binom{11}{5}$, and $(k + 1)^2 > 2(2k + 1)$ for all $k \ge 3$ completes the induction for all $k \ge 6$ (\texttt{merris\_Jk\_all\_k\_ge\_6}).
+
+\emph{Part (c).} Suppose $d_k(B) \le \binom{n-1}{k-1}$ holds for all $B \in \Cn$. Taking $B = J_k \oplus I_{n-k} \in \Cn$ in Part~(a) yields
+\[
+  k! = d_k(J_k \oplus I_{n-k}) \le \binom{n - 1}{k - 1} = \frac{(n-1)(n-2)\cdots(n-k+1)}{(k-1)!} < \frac{(n - 1)^{k-1}}{(k - 1)!}.
+\]
+Using the elementary inequality $m! > (m / e)^m$ for all $m \ge 1$ (since $e^m = \sum_{j=0}^\infty m^j / j! > m^m / m!$), we obtain for every $k \ge 2$:
+\[
+  (n - 1)^{k-1} > k!\,(k - 1)! = k\big((k - 1)!\big)^2 > k\left(\frac{k - 1}{e}\right)^{2(k-1)} > \left(\frac{k - 1}{e}\right)^{2(k-1)}.
+\]
+Taking $(k-1)$-th roots yields $n - 1 > (k - 1)^2 / e^2$ for every $k \ge 2$, and Stirling's formula gives the exact asymptotic lower bound $n \ge (1 + o(1)) k^2 / e^2$ from $k! \le \binom{n-1}{k-1}$. (In fact, optimizing $m = \alpha k$ in $m!\binom{n-m}{n-k} \le \binom{n-1}{k-1}$ increases the leading constant slightly above $e^{-2}$.)
+\end{proof}
+
+% ===========================================================================
+\section{Proof of Theorem~4: Infinitesimal Complex SDP Certificate and Two-Block Fischer Proof for the Second Immanant}
+\label{sec:d2}
+
+For any positive definite $A \in \Cn$, the second immanant admits the identity (see~\cite{GroneMerris1987,Merris1987})
+\begin{equation}
+\label{eq:d2-trace}
+  d_2(A) = \sum_{i=1}^n a_{ii} \det(A(i|i)) - \det(A) = \det(A)\big(\tr(A^{-1}) - 1\big),
+\end{equation}
+since $\chi^{(2,1^{n-2})}(\sigma) = \sgn(\sigma)(\mathrm{fix}(\sigma) - 1)$ and $a_{ii} = 1$ on $\Cn$.
+
+\subsection{Proof of Theorem~4(a)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:d2-structural}\textup{(a)}]
+Let $A \in \Cn$ be positive definite with spectral decomposition $A = U \Lambda U^*$, where $U$ is unitary, $\Lambda = \diag(\lambda_1,\dots,\lambda_n)$, $0 < \lambda_1 \le \lambda_2 \le \dots \le \lambda_n$, and $\sum_{j=1}^n \lambda_j = \tr(A) = n$.
+
+Differentiating~\eqref{eq:d2-trace} along $A(t) = A + t E$ via $d(\det A) = \det(A)\tr(A^{-1} dA)$ and $d(\tr(A^{-1})) = -\tr(A^{-2} dA)$ gives $d(d_2(A)) = \tr(G(A)\, dA)$, where $G(A) = \det(A)\big((\tr(A^{-1}) - 1)A^{-1} - A^{-2}\big)$ is Hermitian. Notice that $G(A)A = \det(A)\big((\tr(A^{-1}) - 1)I_n - A^{-1}\big)$ is also Hermitian, so its diagonal entries $(G(A)A)_{ii}$ are real and equal the row sums $\sum_{j=1}^n G(A)_{ij} A_{ji} = \sum_{j=1}^n (G(A) \circ A^\top)_{ij}$. For any $B \in \Cn$, setting $E = A \circ (B - J_n)$ and using $B_{ii} = 1$ yields
+\begin{align*}
+  \left.\frac{d}{dt}\right|_{t=0^+} d_2\!\big(A \circ ((1-t)J_n + t B)\big)
+  &= \tr\!\big(G(A)(A \circ (B - J_n))\big)
+   = \sum_{i,j=1}^n G(A)_{ji} A_{ij} (B_{ij} - 1) \\
+  &= \sum_{i,j=1}^n \big(G(A) \circ A^\top\big)_{ij} B_{ji} - \sum_{i=1}^n (G(A)A)_{ii} B_{ii}
+   = \tr\big(L_2(A) B\big).
+\end{align*}
+
+We now prove that the Hermitian matrix $L_2(A)$ is positive semidefinite for all $n \ge 4$. Let $x \in \C^n$ be arbitrary, set $D := \diag(x_1,\dots,x_n)$, and define $C := U^* D U$. Note that $D^* D = D D^* = \diag(|x_1|^2,\dots,|x_n|^2)$, so $C$ is normal ($C^* C = C C^*$), and therefore
+\begin{equation}
+\label{eq:balanced}
+  \sum_{l=1}^n |C_{kl}|^2 = (C C^*)_{kk} = (C^* C)_{kk} = \sum_{l=1}^n |C_{lk}|^2 \qquad \text{for every } k \in [n].
+\end{equation}
+Let $S := \sum_{j=1}^n \lambda_j^{-1}$ and $g_k := \frac{S - 1}{\lambda_k} - \frac{1}{\lambda_k^2}$ ($k \in [n]$), so $U^* G(A) U = \det(A)\,\diag(g_1,\dots,g_n)$. Computing both terms of $x^* L_2(A) x$:
+\begin{align*}
+  x^*(G(A) \circ A^\top) x
+  &= \sum_{i,j=1}^n \overline{x_i} G(A)_{ij} x_j A_{ji}
+   = \tr(D^* G(A) D A)
+   = \det(A) \sum_{k,l=1}^n |C_{kl}|^2 g_k \lambda_l, \\
+  x^* \diag((G(A)A)_{ii}) x
+  &= \tr(D^* D G(A) A)
+   = \tr(C C^* U^* G(A) A U)
+   = \det(A) \sum_{k,l=1}^n |C_{kl}|^2 g_k \lambda_k.
+\end{align*}
+Subtracting gives
+\begin{equation}
+\label{eq:quad-form}
+  \frac{x^* L_2(A) x}{\det(A)} = \sum_{k,l=1}^n |C_{kl}|^2 \, g_k (\lambda_l - \lambda_k).
+\end{equation}
+For any pair $1 \le k < l \le n$ (so $\lambda_k \le \lambda_l$), direct algebra yields
+\[
+  g_k - g_l = \frac{\lambda_l - \lambda_k}{\lambda_k \lambda_l}\left(\sum_{j \notin \{k,l\}} \frac{1}{\lambda_j} - 1\right).
+\]
+By Cauchy-Schwarz and $\sum_{j \notin \{k,l\}} \lambda_j = n - \lambda_k - \lambda_l < n$, for all $n \ge 4$ (see \texttt{cauchy\_\allowbreak schwarz\_\allowbreak threshold\_\allowbreak n\_ge\_4}),
+\[
+  \sum_{j \notin \{k,l\}} \frac{1}{\lambda_j} \ge \frac{(n - 2)^2}{\sum_{j \notin \{k,l\}} \lambda_j} > \frac{(n - 2)^2}{n} \ge 1.
+\]
+Hence $g_1 \ge g_2 \ge \dots \ge g_n$ is anti-monotone with $\lambda_1 \le \lambda_2 \le \dots \le \lambda_n$.
+
+Define the discrete piecewise-linear concave potential $\Phi_1 := 0$ and $\Phi_{r+1} := \Phi_r + g_r(\lambda_{r+1} - \lambda_r)$ ($1 \le r \le n - 1$). For every $k \le l$,
+\[
+  \Phi_l - \Phi_k = \sum_{r=k}^{l-1} g_r (\lambda_{r+1} - \lambda_r) \le g_k \sum_{r=k}^{l-1} (\lambda_{r+1} - \lambda_r) = g_k(\lambda_l - \lambda_k),
+\]
+and for every $l \le k$,
+\[
+  \Phi_k - \Phi_l = \sum_{r=l}^{k-1} g_r (\lambda_{r+1} - \lambda_r) \ge g_k \sum_{r=l}^{k-1} (\lambda_{r+1} - \lambda_r) = g_k(\lambda_k - \lambda_l).
+\]
+Hence $g_k(\lambda_l - \lambda_k) + \Phi_k - \Phi_l \ge 0$ for all $k, l$ (verified universally in Lean~4 by \texttt{anti\_\allowbreak monotone\_\allowbreak potential\_\allowbreak nonneg}). By the balanced-weight identity~\eqref{eq:balanced},
+\[
+  \sum_{k,l=1}^n |C_{kl}|^2 (\Phi_k - \Phi_l) = \sum_{k=1}^n \Phi_k \left(\sum_{l=1}^n |C_{kl}|^2 - \sum_{l=1}^n |C_{lk}|^2\right) = 0.
+\]
+Substituting into~\eqref{eq:quad-form} yields
+\[
+  \frac{x^* L_2(A) x}{\det(A)} = \sum_{k,l=1}^n |C_{kl}|^2 \Big(g_k(\lambda_l - \lambda_k) + \Phi_k - \Phi_l\Big) \ge 0.
+\]
+Thus $L_2(A) \succeq 0$. Consequently, for every $B \in \Cn$, $\tr(L_2(A) B) \ge 0$ by the Fejer trace inequality for positive semidefinite matrices.
+
+Finally, for sharpness at $n = 3$, let $A_3 := \frac{4}{3} I_3 - \frac{1}{3} J_3 \in \mathcal{C}_3$ (eigenvalues $\frac{1}{3}, \frac{4}{3}, \frac{4}{3}$). Exact rational arithmetic gives $A_3^{-1} = \frac{3}{4} I_3 + \frac{3}{4} J_3$, $\det(A_3) = \frac{16}{27}$, $\tr(A_3^{-1}) = \frac{9}{2}$, and for $x = (1,-1,0)^\top$, direct evaluation yields $x^\top L_2(A_3) x = -2/9 < 0$ (certified in \texttt{verify/verify\_zero\_float.py}).
+\end{proof}
+
+\subsection{Proof of Theorem~4(b)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:d2-structural}\textup{(b)}]
+By continuity on $\Hp$, assume $A \succ 0$. By diagonal congruence $A \mapsto D^{-1/2} A D^{-1/2}$ ($D = \diag(a_{11},\dots,a_{nn})$), which scales both $d_2(A)$ and $d_2(A_{11} \oplus A_{22})$ by $\prod_{i=1}^n a_{ii} > 0$, we may assume $A \in \Cn$ (so $A_{11} \in \mathcal{C}_p$, $A_{22} \in \mathcal{C}_q$).
+
+Let $K := A_{11}^{-1/2} C A_{22}^{-1/2} \in \C^{p \times q}$ be the Schur-complement contraction, with singular values $\sigma_1,\dots,\sigma_m \in [0, 1)$ ($m := \min(p,q)$), and set $s_i := \sigma_i^2 \in [0, 1)$. Define $P := \prod_{i=1}^m (1 - s_i)$ and $R := \sum_{i=1}^m \frac{s_i}{1 - s_i}$. By the block determinant and block inversion formulas,
+\[
+  \det(A) = \det(A_{11})\det(A_{22})\, P,
+\]
+and the diagonal blocks of $A^{-1}$ are $A_{11}^{-1/2}(I_p - K K^*)^{-1} A_{11}^{-1/2}$ and $A_{22}^{-1/2}(I_q - K^* K)^{-1} A_{22}^{-1/2}$. Setting $X_1 := (I_p - K K^*)^{-1} - I_p \succeq 0$ and $X_2 := (I_q - K^* K)^{-1} - I_q \succeq 0$ (both having trace $R$), we obtain
+\[
+  \tr(A^{-1}) = T_1 + T_2 + \tr(A_{11}^{-1} X_1) + \tr(A_{22}^{-1} X_2),
+\]
+where $T_1 := \tr(A_{11}^{-1})$ and $T_2 := \tr(A_{22}^{-1})$. Let $\mu_1 \le \dots \le \mu_p$ be the eigenvalues of $A_{11} \in \mathcal{C}_p$ ($\sum_{j=1}^p \mu_j = p$). By Cauchy-Schwarz on $\mu_2,\dots,\mu_p$ (whose sum is $p - \mu_1 < p$), $\sum_{j=2}^p \mu_j^{-1} \ge \frac{(p-1)^2}{p - \mu_1} \ge \frac{(p-1)^2}{p}$ (trivially true also when $p = 1$). Hence
+\[
+  \|A_{11}^{-1}\|_{\mathrm{op}} = \frac{1}{\mu_1} = T_1 - \sum_{j=2}^p \frac{1}{\mu_j} \le T_1 - \frac{(p-1)^2}{p},
+\]
+and analogously $\|A_{22}^{-1}\|_{\mathrm{op}} \le T_2 - \frac{(q-1)^2}{q}$. Therefore $\tr(A_{11}^{-1} X_1) + \tr(A_{22}^{-1} X_2) \le \big(T_1 + T_2 - \frac{(p-1)^2}{p} - \frac{(q-1)^2}{q}\big) R$.
+
+Since $p + q = n \ge 4$ and $p, q \ge 1$, the elementary threshold $\frac{(p-1)^2}{p} + \frac{(q-1)^2}{q} \ge 1$ holds (verified in Lean~4 as \texttt{two\_block\_fischer\_threshold}). Moreover, if $N$ counts the number of successes among $m$ independent $\mathrm{Bernoulli}(s_i)$ trials, then $P = \mathbb{P}(N = 0)$ and $P \cdot R = \mathbb{P}(N = 1) \le \mathbb{P}(N \ge 1) = 1 - P$. Since $R \ge 0$ and $T_1 + T_2 - 1 \ge p + q - 1 \ge 3 > 0$, combining these bounds yields
+\begin{align*}
+  \frac{d_2(A)}{\det(A_{11})\det(A_{22})}
+  &= P\big(\tr(A^{-1}) - 1\big) \\
+  &\le P(T_1 + T_2 - 1) + (P \cdot R)\left(T_1 + T_2 - \frac{(p-1)^2}{p} - \frac{(q-1)^2}{q}\right) \\
+  &\le P(T_1 + T_2 - 1) + (1 - P)(T_1 + T_2 - 1)
+   = \frac{d_2(A_{11} \oplus A_{22})}{\det(A_{11})\det(A_{22})}. \qedhere
+\end{align*}
+\end{proof}
+
+% ===========================================================================
+\appendix
+\section{Self-Contained Exact Rational and Cyclotomic Certificates}
+\label{app:certificates}
+
+Every finite certificate below is verified in exact zero-float arithmetic over $\Q$, $\Q(i)$, or $\Q(\omega_3)$ ($\omega_3^2 + \omega_3 + 1 = 0$) in \texttt{verify/verify\_zero\_float.py} (AST audit \texttt{(0, 0, 0)}) and checked for digit-for-digit parity against this manuscript.
+
+\subsection{Complete Subgroup and Irreducible-Character Table for Degree Four}
+
+Let $B_{\{0,1\},\{2,3\}} := J_{\{0,1\}} \oplus J_{\{2,3\}}$, $B_{\{0,2\},\{1,3\}} := J_{\{0,2\}} \oplus J_{\{1,3\}}$, $B_{\{0,3\},\{1,2\}} := J_{\{0,3\}} \oplus J_{\{1,2\}}$, $B_{\{0,1,2\},\{3\}} := J_{\{0,1,2\}} \oplus I_1$. Let $C_4(\alpha) \in \mathcal{C}_4$ denote the $4$-cycle correlation matrix with entries $a_{01} = \alpha$, $a_{12} = a_{23} = a_{30} = 1/2$ (Hermitian conjugate on the lower triangle, $0$ on $\{0,2\}$ and $\{1,3\}$), and let $C_3(\beta) \in \mathcal{C}_4$ denote the $3$-cycle correlation matrix on $\{0,1,2\}$ with $a_{01} = \beta$, $a_{12} = a_{20} = 1/2$, and singleton $\{3\}$. Table~\ref{tab:s4-complete} classifies all $11$ subgroup conjugacy classes and all $36$ conjugacy classes of irreducible pairs ($95$ total pairs: $23$ passing, $72$ refuted).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Complete classification of all $30$ subgroups ($11$ conjugacy classes) and $95$ irreducible pairs $(H,\chi)$ in $S_4$. Every failing pair $(A,B)$ is certified PSD in exact $\Q(i)$ or $\Q(\omega_3)$ arithmetic.}
+\label{tab:s4-complete}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{2.1cm}
+  >{\raggedright\arraybackslash}p{2.7cm}
+  >{\raggedright\arraybackslash}p{1.9cm}
+  >{\raggedright\arraybackslash}p{5.2cm}
+  >{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+Class ($|H|$, mult.) & Irrep $\chi$ ($\deg$) & Status & Witness $(A, B)$ & $d_\chi^H(A \circ B)$ vs.\ $d_\chi^H(A)$ \\
+\midrule
+$\{e\}$ ($1$, $1$) & $1$ ($1$) & PASS (Thm~\ref{thm:linear-classification}) & none & Hadamard product \\
+$\Delta_2(S_2)$ ($2$, $3$) & $1$ ($1$); $\sgn$ ($1$) & FAIL; PASS & $(J_4, I_4)$ & $1 < 2$ \\
+$S_2 \times S_1^2$ ($2$, $6$) & $1$ ($1$); $\sgn$ ($1$) & FAIL; PASS & $(J_4, I_4)$ & $1 < 2$ \\
+$C_3 \times S_1$ ($3$, $4$) & $1, \omega_3, \omega_3^2$ ($1^3$) & FAIL ($\times 3$) & $(C_3(\frac{1}{2}), I_4)$, $(C_3(\frac{\omega_3^2}{2}), I_4)$, $(C_3(\frac{\omega_3}{2}), I_4)$ & $1 < \frac{5}{4}$ \\
+$V_{4,\mathrm{reg}}$ ($4$, $1$) & $(+,+,+)$, $(+,-,-)$, $(-,+,-)$, $(-,-,+)$ ($1^4$) & FAIL ($\times 4$) & $(J_4, I_4)$, $(B_{\{0,1\},\{2,3\}}, I_4)$, $(B_{\{0,2\},\{1,3\}}, I_4)$, $(B_{\{0,3\},\{1,2\}}, I_4)$ & $1 < 4$; $1 < 2$ ($\times 3$) \\
+$S_2 \times S_2$ ($4$, $3$) & $1\otimes 1, 1\otimes\sgn, \sgn\otimes 1$ ($1^3$) & FAIL ($\times 3$) & $(J_4, I_4)$, $(J_{\{0,1\}}\oplus I_2, I_4)$, $(I_2 \oplus J_{\{2,3\}}, I_4)$ & $1 < 4$; $1 < 2$ ($\times 2$) \\
+ & $\sgn \otimes \sgn$ ($1$) & PASS (Thm~\ref{thm:linear-classification}) & none & $\det A_{\{0,1\}}\det A_{\{2,3\}}$ \\
+$C_4$ ($4$, $3$) & $1, -1, i, -i$ ($1^4$) & FAIL ($\times 4$) & $(J_4, I_4)$, $(B_{\{0,2\},\{1,3\}}, I_4)$, $(C_4(-\frac{i}{2}), I_4)$, $(C_4(\frac{i}{2}), I_4)$ & $1 < 4$; $1 < 2$; $1 < \frac{9}{8}$ ($\times 2$) \\
+$S_3 \times S_1$ ($6$, $4$) & $(3)$ ($1$); $(1^3)$ ($1$); $(2,1)$ ($2$) & FAIL; PASS; FAIL & $(J_4, I_4)$; none; $(A_3 \oplus (1), I_4)$ & $1 < 6$; none; $2 < \frac{9}{4}$ \\
+$D_4$ ($8$, $3$) & $1, \sgn\wr\sgn, \chi_a, \sgn$ ($1^4$) & FAIL ($\times 4$) & $(J_4, I_4)$, $(C_4(\frac{1}{2}), B_{\{0,1\},\{2,3\}})$, $(B_{\{0,2\},\{1,3\}}, I_4)$, $(B_{\{0,1\},\{2,3\}}, I_4)$ & $1 < 8$; $\frac{15}{16} < 1$; $1 < 4$; $1 < 2$ \\
+ & $\chi_2$ ($2$) & PASS (Thm~\ref{thm:higher-degree}) & none & $2\,d_{\sgn}^{\Delta_2(S_2)}(A)$ \\
+$A_4$ ($12$, $1$) & $1, \omega_3, \omega_3^2$ ($1^3$); $\chi_3$ ($3$) & FAIL ($\times 3$); PASS & $(J_4, I_4)$, $(C_3(\frac{\omega_3^2}{2}), I_4)$, $(C_3(\frac{\omega_3}{2}), I_4)$; none & $1 < 12$; $1 < \frac{5}{4}$ ($\times 2$) \\
+$S_4$ ($24$, $1$) & $(4)$ ($1$); $(1^4)$ ($1$) & FAIL; PASS & $(J_4, I_4)$; none & $1 < 24$; $\det(A)$ \\
+ & $(2,2)$ ($2$); $(3,1)$ ($3$); $(2,1,1)$ ($3$) & FAIL; FAIL; PASS & $(B_{\{0,1\},\{2,3\}}, I_4)$; $(B_{\{0,1,2\},\{3\}}, I_4)$; none & $2 < 4$; $3 < 6$; Merris~\cite{Merris1987} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact Threshold Values for Single-Hook Immanants and Exhaustive Subgroup Counts}
+
+\begin{itemize}
+  \item \emph{Exhaustive EMO verification ($n = 1,\dots,5$):} Across all $1, 2, 6, 30, 156$ subgroups of $S_1, S_2, S_3, S_4, S_5$, the Edge-Monomial Obstruction holds if and only if $H = \prod_s \Delta_{m_s}(S_{k_s})$, with exact survivor counts $1, 2, 5, 18, 67$.
+  \item \emph{Merris (1987) exact minimum dimension $n_{\min}(k)$ for block-diagonal Hadamard upper bound:} The smallest integer $n \ge 2k$ such that $\max_{1 \le m \le k} m!\binom{n-m}{n-k} \le \binom{n-1}{k-1}$ equals:
+  \[
+    (k, n_{\min}(k)) \in \{(2,4), (3,6), (4,8), (5,11), (6,14), (7,17), (8,21), (9,26), (10,30)\}.
+  \]
+  At $n = 2k$, $B = J_{k-1} \oplus I_{k+1}$ gives $144 > 126$ ($k=5$), $840 > 462$ ($k=6$, while $J_6 \oplus I_6$ gives $720 > 462$), and strictly exceeds $\binom{2k-1}{k-1}$ for all $k \ge 5$.
+  \item \emph{Higher-degree $\AGL_1(\F_8) \le S_8$ certificate:} $|H| = 56$, $\deg(\chi) = 7$, $\sum_{g \in H}|\chi(g)|^2 = 56$, decomposing identically as the sum of the $7$ diagonal-embedding determinants $d_{\sgn}^{\langle \tau_v \rangle}$ ($v \in \F_8 \setminus \{0\}$).
+  \item \emph{Exact rational $d_2$ certificates:} For the banded correlation matrix $A \in \mathcal{C}_4$ with entries $a_{01}=a_{12}=a_{23}=\frac{1}{2}$, $a_{02}=a_{13}=\frac{1}{4}$, and $a_{03}=0$, exact rational evaluation gives
+  \[
+    d_2(A) = \frac{535}{256} < \frac{39}{16} = d_2(A_{\{0,1\}} \oplus A_{\{2,3\}}) = d_2(A_{\{0,1,2\}} \oplus A_{\{3\}}).
+  \]
+  For $n = 3$ and $A_3 = \frac{4}{3} I_3 - \frac{1}{3} J_3$, $x = (1,-1,0)^\top$ yields $x^\top L_2(A_3) x = -2/9 < 0$.
+\end{itemize}
+
+\begin{thebibliography}{10}
+
+\bibitem{BapatSunder1985}
+R.~B. Bapat and V.~S. Sunder,
+\emph{On majorization and Schur products},
+Linear Algebra Appl.\ \textbf{72} (1985), 107-117.
+
+\bibitem{ChanNg1999}
+O.~Chan and B.-S. Ng,
+\emph{Hook immanantal inequalities for Hadamard's function},
+Linear Algebra Appl.\ \textbf{299} (1999), 175-190.
+
+\bibitem{GroneMerris1987}
+R.~Grone and R.~Merris,
+\emph{Conjectures concerning the second immanant},
+Linear and Multilinear Algebra \textbf{21} (1987), 419-427.
+
+\bibitem{Heyfron1988}
+P.~Heyfron,
+\emph{Immanant dominance orderings for hook partitions},
+Linear and Multilinear Algebra \textbf{24} (1988), 65-78.
+
+\bibitem{Heyfron1992}
+P.~Heyfron,
+\emph{A generalization of Hadamard's inequality},
+Linear and Multilinear Algebra \textbf{32} (1992), 75-84.
+
+\bibitem{Merris1987}
+R.~Merris,
+\emph{An Oppenheim inequality for the second immanant},
+Canad.\ Math.\ Bull.\ \textbf{30} (1987), no.~3, 367-369.
+
+\bibitem{Oppenheim1930}
+A.~Oppenheim,
+\emph{Inequalities connected with definite Hermitian forms},
+J.~London Math.\ Soc.\ \textbf{5} (1930), 114-119.
+
+\bibitem{Schur1918}
+I.~Schur,
+\emph{\"Uber endliche Gruppen und Hermitesche Formen},
+Math.\ Z.\ \textbf{1} (1918), 184-207.
+
+\bibitem{Zhang2016}
+F.~Zhang,
+\emph{An update on a few permanent conjectures},
+Special Matrices \textbf{4} (2016), no.~1, 305-316; also \texttt{arXiv:1608.02844}.
+
+\end{thebibliography}
+
+\end{document}

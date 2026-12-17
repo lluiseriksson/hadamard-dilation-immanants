@@ -1,0 +1,15 @@
+import HadamardDilation
+
+#print axioms HadamardDilation.central_choose_recurrence
+#print axioms HadamardDilation.merris_refutation_base_k5
+#print axioms HadamardDilation.merris_refutation_all_k_ge_5
+#print axioms HadamardDilation.merris_Jk_all_k_ge_6
+#print axioms HadamardDilation.cauchy_schwarz_threshold_n_ge_4
+#print axioms HadamardDilation.two_block_fischer_threshold
+#print axioms HadamardDilation.anti_monotone_potential_nonneg
+#print axioms HadamardDilation.lemma2_support_descent
+#print axioms HadamardDilation.step3b_involution_descent
+#print axioms HadamardDilation.step3b_flip_descent
+#print axioms HadamardDilation.bernoulli_strict_wreath
+#print axioms HadamardDilation.agl1_irreducibility_norm
+#print axioms HadamardDilation.higher_degree_s3_s4_margins

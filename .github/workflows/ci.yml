@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependencies
+        run: python -m pip install --upgrade pip mpmath pytest
+
+      - name: Layer 1 - AST zero-float audit and exact rational verification
+        run: |
+          python verify/check_ast.py
+          python verify/verify_zero_float.py
+
+      - name: Layer 2 - 50-digit mpmath high-precision verification
+        run: python verify/hp_check.py
+
+      - name: Layer 3 - Pytest suite with warnings as errors
+        run: pytest -W error -v
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Layer 4 - Build Lean 4.36.0 Init-only formalization and audit axioms
+        working-directory: lean
+        run: |
+          lake build HadamardDilation
+          lake env lean -DwarningAsError=true AuditAxioms.lean > audit_axioms.txt
+          cat audit_axioms.txt
+          if grep -Eq 'sorry|admit|native_decide|Lean\.ofReduceBool|Lean\.trustCompiler|Classical\.choice' HadamardDilation.lean audit_axioms.txt; then
+            echo "ERROR: Forbidden token or non-standard axiom detected!"
+            exit 1
+          fi
+          echo "LEAN_AUDIT_PASS"
